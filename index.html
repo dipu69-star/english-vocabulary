@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Vocabulary"/>
-<link rel="manifest" href="assets/manifest.webmanifest">/>
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">/>
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">/>
+<link rel="manifest" href="assets/manifest.webmanifest"/>
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"/>
 <meta name="keywords" content="English vocabulary, Bangla meaning, English to Bangla dictionary, English words with Bengali meaning, Bangla pronunciation, IELTS vocabulary, BCS English, English learning app, flashcards, vocabulary quiz"/>
 <meta name="robots" content="index, follow"/>
 <meta name="author" content="English Vocabulary"/>
@@ -120,6 +120,10 @@ h1 i{color:var(--teal);font-style:italic}
 .installBtn{background:#fff;color:#0A4F45;border:none;border-radius:999px;padding:12px 20px;font-weight:800;font-size:15.5px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .installBtn:active{transform:scale(.97)}
 .installHint{font-size:14px;line-height:1.5;opacity:.95;flex:1;min-width:190px}
+.apkBar{margin-top:10px;background:var(--card);color:var(--text);border:1.5px solid var(--teal);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+.apkBtn{background:var(--teal);color:#fff;border:none;border-radius:999px;padding:12px 20px;font-weight:800;font-size:15.5px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25);text-decoration:none;display:inline-block}
+.apkBtn:active{transform:scale(.97)}
+.apkHint{font-size:14px;line-height:1.5;color:var(--muted);flex:1;min-width:190px}
 .installSteps{line-height:1.75;margin:8px 0 0;padding-left:22px}
 .installSteps li{margin:2px 0}
 .toolbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 18px}
@@ -196,6 +200,10 @@ select{border:1.5px solid var(--line);background:var(--card);color:var(--text);b
 <div class="installBar" id="installBar">
 <button class="installBtn" id="installBtn" type="button">📲 Install the App</button>
 <span class="installHint">Free — puts <b>English Vocabulary</b> on your phone's home screen, so it opens full-screen like a real app. No Play Store needed.</span>
+</div>
+<div class="apkBar" id="apkBar">
+<a class="apkBtn" href="EnglishVocabulary.apk" download>⬇️ Download Android App (APK)</a>
+<span class="apkHint">Direct APK file — tap to download and install. On first install, Android may ask you to allow installs from your browser — tap <b>Allow</b>, then open the downloaded file.</span>
 </div>
 <div class="headControls">
 <span class="seasonNote" id="seasonNote"></span>
