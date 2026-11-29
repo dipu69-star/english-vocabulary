@@ -504,8 +504,8 @@ function showInstallHelp(){
 if("serviceWorker" in navigator){
   window.addEventListener("load",()=>{
     // Prefer controlling the app page itself; fall back to the worker's own scope where the host restricts it.
-    navigator.serviceWorker.register("assets/sw.js",{scope:"./"})
-      .catch(()=>navigator.serviceWorker.register("assets/sw.js"))
+    navigator.serviceWorker.register("sw.js",{scope:"./"})
+      .catch(()=>navigator.serviceWorker.register("sw.js"))
       .catch(()=>{});
   });
 }
