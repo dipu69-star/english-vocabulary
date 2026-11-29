@@ -186,62 +186,72 @@ select{border:1.5px solid var(--line);background:var(--card);color:var(--text);b
 .moreBtn{width:100%;margin-top:14px;background:var(--card);color:var(--teal2);border:1.5px solid var(--teal);border-radius:999px;padding:14px;font-weight:800;font-size:15.5px;cursor:pointer;min-height:52px}
 .moreBtn:active{transform:scale(.98)}
 .hidden{display:none !important}
+/* ===== Native app shell ===== */
+.browserBars{max-width:1080px;margin:0 auto;padding:0 14px}
+.browserBars .installBar{margin-top:10px;padding:9px 12px;border-radius:12px}
+.browserBars .apkBar{margin-top:8px;padding:9px 12px;border-radius:12px}
+.browserBars .installBtn,.browserBars .apkBtn{padding:9px 15px;font-size:14px}
+.browserBars .installHint,.browserBars .apkHint{font-size:12.5px;min-width:150px}
+.chromeTop{position:sticky;top:0;z-index:30;background:color-mix(in srgb, var(--bg) 93%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.appBar{display:flex;align-items:center;gap:10px;max-width:1080px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 4px calc(14px + env(safe-area-inset-left))}
+.appIcon{width:36px;height:36px;border-radius:9px;box-shadow:var(--shadow);flex:none}
+.appTitle{flex:1;min-width:0;line-height:1.15}
+.appTitle b{font-family:Manrope,sans-serif;font-size:17px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appTitle span{font-size:12px;color:var(--muted)}
+.seasonBtn{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;min-height:44px;padding:8px 13px;font-weight:700;font-size:13.5px;cursor:pointer;box-shadow:var(--shadow)}
+.toolbar{position:static;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:none;padding-top:8px;padding-bottom:4px}
+.cats{padding-top:8px;padding-bottom:10px}
+.wod{margin:0 0 12px;padding:12px 14px;align-items:center;border-radius:14px;flex-direction:row}
+.wod h3{font-size:20px}
+.wod p{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.favsHead{font-weight:800;font-size:18px;margin:2px 0 10px;font-family:Manrope,sans-serif}
+.seasonOpt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:14px;padding:13px 16px;font-weight:700;font-size:16px;cursor:pointer;margin-top:8px}
+.seasonOpt.active{border-color:var(--teal);background:var(--chip)}
+.bottomNav{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;gap:4px;background:color-mix(in srgb, var(--bg2) 95%, transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+.bnavBtn{flex:1;background:none;border:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;border-radius:12px;font-size:11.5px;font-weight:700;cursor:pointer;min-height:52px;font-family:Manrope,sans-serif}
+.bnavIcon{font-size:21px;line-height:1.1}
+.bnavBtn.active{color:var(--teal2);background:var(--chip)}
+.main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.footerNote{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-<div class="eyebrow">English Vocabulary • For Bengali Learners</div>
-<h1>English <i>Vocabulary</i><br>A Huge Word Library</h1>
-<p class="sub">Every word comes with its <b>Bangla meaning, Bangla pronunciation, IPA, English definition, an example sentence with Bangla translation, and synonyms</b> — plus tap-to-listen audio. From everyday words to advanced BCS / IELTS vocabulary, everything is in one place. And if a word is not in the library, the online dictionary below can look up <b>any English word at all</b> — so the library never really ends.</p>
-<div class="stats">
-<div class="stat"><b id="totalCount">—</b><span>Total words</span></div>
-<div class="stat"><b>12</b><span>Categories</span></div>
-<div class="stat"><b>3</b><span>Levels • Easy → Advanced</span></div>
-<div class="stat"><b id="favCount">0</b><span>★ Favorite words</span></div>
-</div>
+<div class="browserBars">
 <div class="installBar" id="installBar">
 <button class="installBtn" id="installBtn" type="button">📲 Install the App</button>
-<span class="installHint">Free — puts <b>English Vocabulary</b> on your phone's home screen, so it opens full-screen like a real app. No Play Store needed.</span>
+<span class="installHint">Add <b>English Vocabulary</b> to your home screen — opens full-screen like a real app.</span>
 </div>
 <div class="apkBar" id="apkBar">
 <a class="apkBtn" href="assets/EnglishVocabulary.apk" download>⬇️ Download Android App (APK)</a>
-<span class="apkHint">Direct APK file — tap to download and install. On first install, Android may ask you to allow installs from your browser — tap <b>Allow</b>, then open the downloaded file.</span>
+<span class="apkHint">Direct APK — tap to download, then open the file to install.</span>
 </div>
-<div class="headControls">
-<span class="seasonNote" id="seasonNote"></span>
 </div>
-<div class="headControls" id="seasonBtns" role="group" aria-label="Season mood">
-<button class="pillBtn" type="button" data-season-pick="auto">Season: Auto</button>
-<button class="pillBtn" type="button" data-season-pick="winter">Winter</button>
-<button class="pillBtn" type="button" data-season-pick="summer">Summer</button>
-<button class="pillBtn" type="button" data-season-pick="rainy">Rainy</button>
-<button class="pillBtn" type="button" data-season-pick="autumn">Autumn</button>
-</div>
-<div class="wod" id="wodBox"></div>
-</div></header>
-
+<div class="chromeTop">
+<header class="appBar">
+<img class="appIcon" src="assets/icon-192.png" alt=""/>
+<div class="appTitle"><b>English Vocabulary</b><span>Learn words with Bangla meanings</span></div>
+<button class="seasonBtn" id="seasonBtn" type="button" aria-label="Change season mood">🎨 Season</button>
+</header>
 <div class="toolbar">
 <div class="searchRow">
 <label class="search">🔍 <input id="q" type="search" placeholder="Search a word — English or Bangla… e.g. Happy"></label>
 <select id="levelSel" aria-label="Level"><option value="all">All levels</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select>
 </div>
-<div class="tabs">
-<button class="tab active" data-view="library">📚 Library</button>
-<button class="tab" data-view="flash">🃏 Flashcards</button>
-<button class="tab" data-view="quiz">🏆 Quiz</button>
-</div>
 </div>
 
 <div class="cats" id="cats"></div>
+</div>
 
 <main class="main">
 <!-- LIBRARY -->
 <section id="view-library">
+<div class="wod" id="wodBox"></div>
+<div class="favsHead hidden" id="favsHead">★ Your favourite words</div>
 <div class="resultLine"><span id="resultText"></span><span>Tap a card for full details</span></div>
 <div class="grid" id="grid"></div>
 <button class="moreBtn hidden" id="moreBtn" type="button">Show more words ↓</button>
 <div class="empty hidden" id="empty">No words found. Try a different spelling or a Bangla meaning — or look the word up in the online dictionary below.</div>
-<div class="panel" style="margin-top:14px">
+<div class="panel" id="onlinePanel" style="margin-top:14px">
 <div style="font-weight:800;font-size:17px">🌐 Beyond the library — look up any English word</div>
 <p style="color:var(--muted);line-height:1.6;margin:8px 0 12px">Type <b>any</b> English word that is not in the built-in library, and the online dictionary (Free Dictionary) will fetch its pronunciation, IPA, English meanings, examples and synonyms, along with a Bangla translation. An internet connection is needed.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -282,6 +292,12 @@ select{border:1.5px solid var(--line);background:var(--card);color:var(--text);b
 </main>
 <p class="footerNote">Tip: Learn just 10 new words a day and revise with flashcards, and you will memorize 300 words in a month. Tap 🔊 to hear the American pronunciation. Mark words with ★ to save them as favourites — they are kept on this device, so they are still here when you reopen the app.</p>
 
+<nav class="bottomNav" aria-label="Main">
+<button class="bnavBtn active" data-view="library" type="button"><span class="bnavIcon">📚</span><span>Library</span></button>
+<button class="bnavBtn" data-view="favs" type="button"><span class="bnavIcon">★</span><span>Favourites</span></button>
+<button class="bnavBtn" data-view="flash" type="button"><span class="bnavIcon">🃏</span><span>Flashcards</span></button>
+<button class="bnavBtn" data-view="quiz" type="button"><span class="bnavIcon">❓</span><span>Quiz</span></button>
+</nav>
 <canvas id="seasonFx" aria-hidden="true"></canvas>
 <div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
 
@@ -313,14 +329,12 @@ let flashIdx=0, flashFlipped=false, flashList=[...WORDS], known=0;
 let quiz=[], quizIdx=0, quizScoreN=0, quizAnswered=false;
 
 const $=s=>document.querySelector(s);
-$("#totalCount").textContent = WORDS.length + "+";
-$("#favCount").textContent = favs.size;
 
 // Word of the day (by date)
 (function(){
   const day=Math.floor(Date.now()/86400000);
   const w=WORDS[day % WORDS.length];
-  $("#wodBox").innerHTML=`<div><small>✦ Word of the Day</small><h3>${w.w} <span style="font-size:15px;font-weight:400;opacity:.85">${w.ipa} • ${w.bp}</span></h3><p><b>${w.bn}</b> — ${w.def}<br><i>“${w.ex}”</i> • ${w.exBn}</p></div><button onclick="speak('${w.w.replace(/'/g,"")}')" style="background:#fff;color:#0A4F45;border:none;border-radius:999px;padding:12px 16px;font-weight:800;cursor:pointer;white-space:nowrap">🔊 Listen</button>`;
+  $("#wodBox").innerHTML=`<div><small>✦ Word of the Day</small><h3>${w.w} <span style="font-size:15px;font-weight:400;opacity:.85">${w.ipa} • ${w.bp}</span></h3><p><b>${w.bn}</b> — ${w.def}<br><i>“${w.ex}”</i> • ${w.exBn}</p></div><button onclick="speak('${w.w.replace(/'/g,"")}')" style="background:#fff;color:#0A4F45;border:none;border-radius:999px;padding:10px 14px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap">🔊 Listen</button>`;
 })();
 
 function speak(text){
@@ -336,7 +350,7 @@ window.speak=speak;
 
 // Categories
 function renderCats(){
-  $("#cats").innerHTML = `<button class="chip ${state.cat==="__favs"?'active':''}" data-cat="__favs">★ Favourites (${favs.size})</button>` + CATS.map(c=>{
+  $("#cats").innerHTML = CATS.map(c=>{
     const n = c.id==="all"? WORDS.length : WORDS.filter(w=>w.cat===c.id).length;
     return `<button class="chip ${state.cat===c.id?'active':''}" data-cat="${c.id}">${c.en} (${n})</button>`;
   }).join("");
@@ -344,7 +358,7 @@ function renderCats(){
 }
 function filtered(){
   return WORDS.filter(w=>{
-    if(state.cat==="__favs"){ if(!favs.has(w.w)) return false; }
+    if(state.view==="favs"){ if(!favs.has(w.w)) return false; }
     else if(state.cat!=="all" && w.cat!==state.cat) return false;
     if(state.level!=="all" && w.lvl!==state.level) return false;
     if(state.q){
@@ -376,9 +390,9 @@ function paintGrid(append){
   const list=filtered();
   const total=list.length;
   const upto=Math.min(shownCount,total);
-  $("#resultText").textContent = total? `Showing ${upto} of ${total} words` : "No words found";
+  $("#resultText").textContent = total? (state.view==="favs" ? `${total} favourite word${total===1?"":"s"} saved` : `Showing ${upto} of ${total} words · ${WORDS.length.toLocaleString("en-US")} words in the library`) : "No words found";
   const emptyEl=$("#empty");
-  emptyEl.innerHTML = (total===0 && state.cat==="__favs")
+  emptyEl.innerHTML = (total===0 && state.view==="favs")
     ? "No favourite words yet.<br>Tap the ☆ star on any word card and it will be saved here — and kept even after you close the app."
     : DEFAULT_EMPTY_HTML;
   emptyEl.classList.toggle("hidden", total>0);
@@ -411,10 +425,9 @@ $("#grid").addEventListener("click",e=>{
 function toggleFav(word){
   if(favs.has(word)) favs.delete(word); else favs.add(word);
   store.set("favs",[...favs]);
-  $("#favCount").textContent=favs.size;
   document.querySelectorAll("[data-fav]").forEach(b=>{ if(b.dataset.fav===word) b.textContent=favs.has(word)?"★":"☆"; });
   renderCats();
-  if(state.cat==="__favs") renderGrid();
+  if(state.view==="favs") renderGrid();
 }
 window.toggleFav=toggleFav;
 function openDetail(id){
@@ -443,15 +456,21 @@ $("#levelSel").addEventListener("change",e=>{state.level=e.target.value; renderG
 function switchView(v){
   state.view=v;
   store.set("tab",v);
-  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.view===v));
-  $("#view-library").classList.toggle("hidden",v!=="library");
+  document.querySelectorAll(".bnavBtn").forEach(t=>t.classList.toggle("active",t.dataset.view===v));
+  const gridView = v==="library"||v==="favs";
+  $("#view-library").classList.toggle("hidden",!gridView);
   $("#view-flash").classList.toggle("hidden",v!=="flash");
   $("#view-quiz").classList.toggle("hidden",v!=="quiz");
   $("#cats").style.display = v==="library" ? "flex":"none";
+  $("#wodBox").style.display = v==="favs" ? "none":"";
+  $("#onlinePanel").style.display = v==="favs" ? "none":"";
+  $("#favsHead").classList.toggle("hidden", v!=="favs");
+  if(gridView) renderGrid();
   if(v==="flash") renderFlash();
   if(v==="quiz" && quiz.length===0) newQuiz();
+  window.scrollTo(0,0);
 }
-document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>switchView(t.dataset.view));
+document.querySelectorAll(".bnavBtn").forEach(t=>t.onclick=()=>switchView(t.dataset.view));
 
 // Flashcards
 function renderFlash(){
@@ -608,7 +627,6 @@ function seasonByDate(d){ const m=d.getMonth(); if(m===10||m===11||m===0||m===1)
 let seasonPick=store.get("season","auto");
 if(["auto","winter","summer","rainy","autumn"].indexOf(seasonPick)===-1) seasonPick="auto";
 let seasonNow=seasonByDate(new Date());
-const seasonNote=$("#seasonNote");
 const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Particle canvas
@@ -734,17 +752,36 @@ function applySeason(){
   seasonNow = seasonPick==="auto" ? seasonByDate(new Date()) : seasonPick;
   document.documentElement.dataset.season=seasonNow;
   const s=SEASONS[seasonNow];
-  seasonNote.textContent = s.name+" mood is on — "+s.note+(seasonPick==="auto" ? " (Picked automatically for today's date.)" : "");
-  document.querySelectorAll("[data-season-pick]").forEach(b=>b.classList.toggle("active", b.dataset.seasonPick===seasonPick));
+  const em={winter:"❄️",summer:"☀️",rainy:"🌧️",autumn:"🍂"}[seasonNow]||"🎨";
+  const sb=$("#seasonBtn");
+  if(sb) sb.textContent=em+" "+s.name;
   startFx(seasonNow);
 }
-document.querySelectorAll("[data-season-pick]").forEach(b=>b.onclick=()=>{ seasonPick=b.dataset.seasonPick; store.set("season",seasonPick); applySeason(); });
+function showSeasonMenu(){
+  const opts=[["auto","🔄","Auto — picked by date"],["winter","❄️","Winter"],["summer","☀️","Summer"],["rainy","🌧️","Rainy season"],["autumn","🍂","Autumn"]];
+  const s=SEASONS[seasonNow];
+  $("#sheet").innerHTML=`
+  <button class="closeBtn" onclick="document.getElementById('overlay').classList.remove('open')">✕</button>
+  <div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--amber)">Season mood</div>
+  <h2 style="font-size:26px">Pick a season</h2>
+  <p style="color:var(--muted);line-height:1.6;margin-top:8px">Right now <b>${s.name}</b> is on — ${s.note}</p>
+  ${opts.map(o=>`<button class="seasonOpt ${seasonPick===o[0]?"active":""}" data-season-pick="${o[0]}">${o[1]} ${o[2]}${seasonPick===o[0]?" ✓":""}</button>`).join("")}
+  <div class="controls"><button class="primary" onclick="document.getElementById('overlay').classList.remove('open')">Done</button></div>`;
+  $("#overlay").classList.add("open");
+}
+$("#seasonBtn").onclick=showSeasonMenu;
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-season-pick]");
+  if(!b) return;
+  seasonPick=b.dataset.seasonPick; store.set("season",seasonPick); applySeason();
+  document.getElementById("overlay").classList.remove("open");
+});
 applySeason();
 
 renderCats(); renderGrid(); renderFlash();
 // Reopen on the tab the user last used (Library, Flashcards or Quiz).
 const savedTab=store.get("tab","library");
-if(savedTab==="flash"||savedTab==="quiz") switchView(savedTab);
+if(savedTab==="favs"||savedTab==="flash"||savedTab==="quiz") switchView(savedTab);
 </script>
 </body>
 </html>
