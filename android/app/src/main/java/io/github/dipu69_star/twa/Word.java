@@ -1,6 +1,6 @@
 package io.github.dipu69_star.twa;
 
-/** One vocabulary entry — the same 11 fields as the web app's words.js. */
+/** One vocabulary entry — the web app's 11 fields plus field 12: antonyms. */
 public class Word {
     public final String w;    // English word
     public final String ipa;  // IPA transcription
@@ -13,6 +13,7 @@ public class Word {
     public final String ex;   // example sentence
     public final String exBn; // example in Bangla
     public final String syn;  // synonyms
+    public final String ant;  // antonyms ("" when the word has no clear opposite)
 
     /** >= 0 when this is a personal notebook word (its LearnDb custom_words id). */
     public long customId = -1;
@@ -22,5 +23,6 @@ public class Word {
     public Word(String[] f) {
         w = f[0]; ipa = f[1]; bp = f[2]; bn = f[3]; pos = f[4];
         cat = f[5]; lvl = f[6]; def = f[7]; ex = f[8]; exBn = f[9]; syn = f[10];
+        ant = f.length >= 12 && f[11] != null ? f[11] : "";
     }
 }

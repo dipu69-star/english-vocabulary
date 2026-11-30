@@ -32,6 +32,14 @@ public class WordData {
         new Cat("family", "পরিবার ও মানুষ", "Family"),
         new Cat("work", "কর্মজীবন", "Work"),
         new Cat("advanced", "পরীক্ষা • BCS/IELTS", "Advanced"),
+        new Cat("science", "বিজ্ঞান", "Science"),
+        new Cat("sports", "খেলাধুলা", "Sports"),
+        new Cat("politics", "রাজনীতি", "Politics"),
+        new Cat("literature", "সাহিত্য", "Literature"),
+        new Cat("finance", "অর্থ ও ব্যাংক", "Finance"),
+        new Cat("communication", "যোগাযোগ", "Communication"),
+        new Cat("social", "সামাজিক জীবন", "Social Life"),
+        new Cat("academic", "একাডেমিক", "Academic"),
     };
 
     public static final String[] LEVELS = {"all", "Beginner", "Intermediate", "Advanced"};
@@ -50,7 +58,7 @@ public class WordData {
         while ((line = br.readLine()) != null) {
             if (line.isEmpty()) continue;
             String[] f = line.split("\u0001", -1);
-            if (f.length == 11) words.add(new Word(f));
+            if (f.length == 11 || f.length == 12) words.add(new Word(f));
         }
         br.close();
     }

@@ -3,7 +3,7 @@
 This folder is the full native Android version of English Vocabulary
 (package `io.github.dipu69_star.twa`). It is **not** a website or a web
 wrapper: it is a real app built with Android framework APIs only (no
-third-party libraries), so it stays light (~370 KB) and smooth on normal
+third-party libraries), so it stays light (~565 KB) and smooth on normal
 phones. It installs as an update over the old web-wrapper version (same
 package name, same signing key).
 

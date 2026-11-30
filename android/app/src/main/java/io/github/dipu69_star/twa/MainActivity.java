@@ -1,11 +1,16 @@
 package io.github.dipu69_star.twa;
 
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
@@ -63,7 +68,7 @@ import java.util.regex.Pattern;
  * normal phones.
  */
 public class MainActivity extends Activity {
-    static final String APP_VERSION = "2.1";
+    static final String APP_VERSION = "2.2";
     private static final String PREFS = "vocab";
     private static final int PAGE = 80;
     private static final int REQ_EXPORT = 41, REQ_RESTORE = 42, REQ_IMPORT = 43;
@@ -134,6 +139,104 @@ public class MainActivity extends Activity {
     private boolean qAnswered = false, qLogged = false;
     private String qLogMode = "mixed";
     private LinearLayout quizBox;
+
+    // Quiz auto-advance (v2.2): after answering, wait N seconds then move on.
+    // Pref "quizAutoNext" = seconds (0 = Off), default 3.
+    private Runnable autoNextTick;
+    private Button autoNextBtn;
+    private String autoNextBase = "";
+    private int autoNextLeft = 0;
+    private float quizFracShown = 0f; // last progress fraction, for bar animation
+
+    private int autoNextSeconds() {
+        return prefs.getInt("quizAutoNext", 3);
+    }
+
+    private void cancelAutoNext() {
+        if (autoNextTick != null) {
+            ui.removeCallbacks(autoNextTick);
+            autoNextTick = null;
+        }
+        if (autoNextBtn != null) {
+            autoNextBtn.setText(autoNextBase);
+            autoNextBtn = null;
+        }
+    }
+
+    /** Start the countdown on the (already visible) Next button. Tapping Next
+     *  advances immediately because its click listener cancels the timer. */
+    private void scheduleAutoNext(Button nextB, String baseText) {
+        cancelAutoNext();
+        int secs = autoNextSeconds();
+        if (secs <= 0) return;
+        autoNextBtn = nextB;
+        autoNextBase = baseText;
+        autoNextLeft = secs;
+        nextB.setText(baseText + " (" + autoNextLeft + ")");
+        autoNextTick = new Runnable() {
+            @Override public void run() {
+                if (autoNextBtn == null) return;
+                autoNextLeft--;
+                if (autoNextLeft <= 0) {
+                    Button b = autoNextBtn;
+                    cancelAutoNext();
+                    b.performClick();
+                    return;
+                }
+                autoNextBtn.setText(autoNextBase + " (" + autoNextLeft + ")");
+                ui.postDelayed(this, 1000);
+            }
+        };
+        ui.postDelayed(autoNextTick, 1000);
+    }
+
+    private void advanceQuiz() {
+        cancelAutoNext();
+        qIdx++;
+        if (qIdx < qs.size()) renderQuestion(); else renderQuizResult();
+    }
+
+    /** Chunky rounded quiz progress bar: surface2 track, accent fill, smooth
+     *  animated fraction. Paints/RectF are preallocated — no per-frame garbage. */
+    private class QuizBar extends View {
+        private final Paint trackPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF rect = new RectF();
+        private float frac = 0f;
+        private ValueAnimator anim;
+
+        QuizBar(Context c, int trackColor, int fillColor) {
+            super(c);
+            trackPaint.setColor(trackColor);
+            fillPaint.setColor(fillColor);
+        }
+
+        void setTarget(float target) {
+            if (anim != null) anim.cancel();
+            final float from = frac;
+            anim = ValueAnimator.ofFloat(from, target);
+            anim.setDuration(450);
+            anim.addUpdateListener(a -> {
+                frac = (Float) a.getAnimatedValue();
+                invalidate();
+            });
+            anim.start();
+        }
+
+        @Override protected void onDraw(Canvas canvas) {
+            float w = getWidth(), h = getHeight();
+            if (w <= 0 || h <= 0) return;
+            float r = h / 2f;
+            rect.set(0, 0, w, h);
+            canvas.drawRoundRect(rect, r, r, trackPaint);
+            float fw = Math.max(h, w * frac); // keep the rounded cap visible at low %
+            if (frac <= 0f) fw = 0f;
+            if (fw > 0f) {
+                rect.set(0, 0, fw, h);
+                canvas.drawRoundRect(rect, r, r, fillPaint);
+            }
+        }
+    }
 
     private static class Q {
         Word w;
@@ -303,23 +406,42 @@ public class MainActivity extends Activity {
         tabHost = new FrameLayout(this);
         col.addView(tabHost, new LinearLayout.LayoutParams(-1, 0, 1f));
 
-        // Bottom navigation — five tabs
+        // Bottom navigation — five tabs in a floating pill (v2.2 restyle):
+        // surface bar with rounded corners, subtle border + shadow; each tab
+        // shows a ~20sp glyph above an ~11sp label, and the selected tab gets
+        // a filled accent capsule with dark text.
         LinearLayout nav = new LinearLayout(this);
         nav.setOrientation(LinearLayout.HORIZONTAL);
-        nav.setBackgroundColor(SURFACE);
-        nav.setPadding(0, dp(4), 0, dp(4));
-        String[] labels = {"🏠 Home", "📚 Library", "★ Favourites", "🃏 Cards", "❓ Quiz"};
+        GradientDrawable navBg = rounded(SURFACE, 24);
+        navBg.setStroke(Math.max(1, dp(1)), th.light ? 0xFFD8E0DA : 0x2EFFFFFF);
+        nav.setBackground(navBg);
+        nav.setElevation(dp(6));
+        nav.setPadding(dp(6), dp(5), dp(6), dp(5));
+        String[] navIcons = {"🏠", "📚", "★", "🃏", "❓"};
+        String[] navNames = {"Home", "Library", "Favourites", "Cards", "Quiz"};
         for (int i = 0; i < 5; i++) {
             final int idx = i;
-            TextView b = tv(labels[i], 11.5f, MUTED, true);
+            android.text.SpannableString ss =
+                new android.text.SpannableString(navIcons[i] + "\n" + navNames[i]);
+            ss.setSpan(new android.text.style.AbsoluteSizeSpan(dp(20)), 0,
+                navIcons[i].length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            ss.setSpan(new android.text.style.AbsoluteSizeSpan(dp(11)),
+                navIcons[i].length() + 1, ss.length(),
+                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            TextView b = new TextView(this);
+            b.setText(ss);
+            b.setTextColor(MUTED);
+            b.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
             b.setGravity(Gravity.CENTER);
-            b.setSingleLine(true);
-            b.setPadding(0, dp(9), 0, dp(9));
             b.setOnClickListener(v -> switchTab(idx));
-            nav.addView(b, new LinearLayout.LayoutParams(0, -2, 1f));
+            LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(0, -1, 1f);
+            np.setMargins(dp(2), 0, dp(2), 0);
+            nav.addView(b, np);
             navBtns[i] = b;
         }
-        col.addView(nav);
+        LinearLayout.LayoutParams navLp = new LinearLayout.LayoutParams(-1, dp(64));
+        navLp.setMargins(dp(12), dp(2), dp(12), dp(10));
+        col.addView(nav, navLp);
 
         season = new SeasonOverlay(this);
         if (th.light) season.setSnowColor(0xFF9FB6C4);
@@ -372,6 +494,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
+        cancelAutoNext();
         if (season != null) season.setRunning(false);
         super.onPause();
     }
@@ -385,9 +508,12 @@ public class MainActivity extends Activity {
     private void switchTab(int idx) {
         curTab = idx;
         prefs.edit().putInt("tab", idx).apply();
+        if (idx != 4) cancelAutoNext(); // quiz panel hidden — stop any countdown
         for (int i = 0; i < 5; i++) {
             if (panels[i] != null) panels[i].setVisibility(i == idx ? View.VISIBLE : View.GONE);
-            navBtns[i].setTextColor(i == idx ? ACCENT : MUTED);
+            boolean sel = i == idx;
+            navBtns[i].setBackground(sel ? rounded(ACCENT, 16) : null);
+            navBtns[i].setTextColor(sel ? 0xFF06231A : MUTED);
         }
         if (idx == 0) refreshHome();
         else if (idx == 1) refreshLibrary();
@@ -1439,6 +1565,12 @@ public class MainActivity extends Activity {
             syn.setPadding(0, dp(2), 0, dp(4));
             box.addView(syn);
         }
+        if (!w.ant.isEmpty()) {
+            box.addView(tv("Antonyms", 11, GOLD, true));
+            TextView ant = tv(w.ant, 14, BODY, false);
+            ant.setPadding(0, dp(2), 0, dp(4));
+            box.addView(ant);
+        }
 
         // Related words: others from the same category
         List<Word> rel = new ArrayList<>();
@@ -2150,6 +2282,7 @@ public class MainActivity extends Activity {
     }
 
     private void renderQuizHome() {
+        cancelAutoNext();
         quizBox.removeAllViews();
         TextView t = tv("❓ Vocabulary Quiz", 20, TEXT, true);
         t.setGravity(Gravity.CENTER);
@@ -2168,8 +2301,8 @@ public class MainActivity extends Activity {
         mhs.setHorizontalScrollBarEnabled(false);
         mhs.addView(chipGroup(
             new String[]{"Mixed", "English→Bangla", "Bangla→English", "Synonyms",
-                "Fill in the Blank", "Spelling", "Listening"},
-            new String[]{"mixed", "enbn", "bnen", "syn", "fill", "spell", "listen"},
+                "Antonyms", "Fill in the Blank", "Spelling", "Listening"},
+            new String[]{"mixed", "enbn", "bnen", "syn", "ant", "fill", "spell", "listen"},
             quizModeSel, v -> quizModeSel = v));
         quizBox.addView(mhs);
 
@@ -2178,6 +2311,13 @@ public class MainActivity extends Activity {
             new String[]{"5", "10", "20"},
             new String[]{"5", "10", "20"},
             String.valueOf(quizCountSel), v -> quizCountSel = Integer.parseInt(v)));
+
+        quizBox.addView(sectionTitle("AUTO-NEXT (AFTER ANSWERING)"));
+        quizBox.addView(chipGroup(
+            new String[]{"Off", "2s", "3s", "5s"},
+            new String[]{"0", "2", "3", "5"},
+            String.valueOf(autoNextSeconds()),
+            v -> prefs.edit().putInt("quizAutoNext", Integer.parseInt(v)).apply()));
 
         quizBox.addView(sectionTitle("LEVEL"));
         HorizontalScrollView lhs = new HorizontalScrollView(this);
@@ -2213,6 +2353,11 @@ public class MainActivity extends Activity {
     private static String firstSyn(String syn) {
         if (syn == null) return "";
         return syn.split(",")[0].trim();
+    }
+
+    private static String firstAnt(String ant) {
+        if (ant == null) return "";
+        return ant.split(",")[0].trim();
     }
 
     /** Example sentence with the target word blanked out, or null when the word
@@ -2272,6 +2417,10 @@ public class MainActivity extends Activity {
                 q.correct = firstSyn(w.syn);
                 q.opts = distinctOptions(dpool, w, rnd, x -> firstSyn(x.syn), q.correct);
                 break;
+            case "ant":
+                q.correct = firstAnt(w.ant);
+                q.opts = distinctOptions(dpool, w, rnd, x -> firstAnt(x.ant), q.correct);
+                break;
             case "fill":
                 q.blanked = blankOut(w);
                 q.correct = w.w;
@@ -2315,6 +2464,7 @@ public class MainActivity extends Activity {
         for (Word w : shuffled) {
             if (picked.size() >= want) break;
             if ("syn".equals(effMode) && firstSyn(w.syn).isEmpty()) continue;
+            if ("ant".equals(effMode) && firstAnt(w.ant).isEmpty()) continue;
             if ("fill".equals(effMode) && blankOut(w) == null) continue;
             picked.add(w);
         }
@@ -2327,9 +2477,10 @@ public class MainActivity extends Activity {
         for (Word w : picked) {
             String m = effMode;
             if ("mixed".equals(m)) {
-                String[] modes = {"enbn", "bnen", "syn", "fill"};
+                String[] modes = {"enbn", "bnen", "syn", "ant", "fill"};
                 m = modes[rnd.nextInt(modes.length)];
                 if ("syn".equals(m) && firstSyn(w.syn).isEmpty()) m = "enbn";
+                if ("ant".equals(m) && firstAnt(w.ant).isEmpty()) m = "enbn";
                 if ("fill".equals(m) && blankOut(w) == null) m = "enbn";
             }
             qs.add(makeQ(w, m, dpool, rnd));
@@ -2337,24 +2488,34 @@ public class MainActivity extends Activity {
         qIdx = 0;
         qScore = 0;
         qLogged = false;
+        quizFracShown = 0f;
         renderQuestion();
     }
 
+    private String quizProgText() {
+        int pct = qs.isEmpty() ? 0 : Math.round(100f * (qIdx + 1) / qs.size());
+        return "Question " + (qIdx + 1) + " / " + qs.size()
+            + "   •   Score: " + qScore + "   •   " + pct + "%";
+    }
+
     private void renderQuestion() {
+        cancelAutoNext();
         quizBox.removeAllViews();
         qAnswered = false;
         final Q q = qs.get(qIdx);
         final Word w = q.w;
-        final TextView prog = tv("Question " + (qIdx + 1) + " / " + qs.size()
-            + "   •   Score: " + qScore, 13, MUTED, true);
+        final TextView prog = tv(quizProgText(), 13, MUTED, true);
         quizBox.addView(prog);
-        ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-        bar.setMax(qs.size());
-        bar.setProgress(qIdx);
-        bar.setProgressTintList(android.content.res.ColorStateList.valueOf(ACCENT));
-        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-1, dp(8));
+        QuizBar bar = new QuizBar(this, SURFACE2, ACCENT);
+        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-1, dp(10));
         bp.setMargins(0, dp(8), 0, dp(14));
         quizBox.addView(bar, bp);
+        final float targetFrac = qs.isEmpty() ? 0f : (qIdx + 1f) / qs.size();
+        bar.frac = quizFracShown;
+        bar.post(() -> {
+            bar.setTarget(targetFrac);
+            quizFracShown = targetFrac;
+        });
 
         final TextView resultLine = tv("", 15, TEXT, true);
         resultLine.setVisibility(View.GONE);
@@ -2363,17 +2524,15 @@ public class MainActivity extends Activity {
         explain.setBackground(cardBg(SURFACE, 12));
         explain.setPadding(dp(14), dp(10), dp(14), dp(10));
         explain.setVisibility(View.GONE);
-        final Button nextB = pillButton(qIdx + 1 < qs.size() ? "Next ➜" : "See result 🎉",
-            ACCENT, ON_ACCENT);
+        final String nextBase = qIdx + 1 < qs.size() ? "Next ➜" : "See result 🎉";
+        final Button nextB = pillButton(nextBase, ACCENT, ON_ACCENT);
         nextB.setVisibility(View.GONE);
-        nextB.setOnClickListener(v -> {
-            qIdx++;
-            if (qIdx < qs.size()) renderQuestion(); else renderQuizResult();
-        });
+        nextB.setOnClickListener(v -> advanceQuiz());
         final Runnable showExplain = () -> {
             explain.setText("💡 " + w.def + (w.ex.isEmpty() ? "" : "\n“" + w.ex + "” — " + w.exBn));
             explain.setVisibility(View.VISIBLE);
             nextB.setVisibility(View.VISIBLE);
+            scheduleAutoNext(nextB, nextBase);
         };
 
         // ---- prompt area per mode
@@ -2411,8 +2570,7 @@ public class MainActivity extends Activity {
                 resultLine.setText(right ? "✓ Correct!" : "✗ The word was: " + w.w);
                 resultLine.setTextColor(right ? ACCENT : RED);
                 resultLine.setVisibility(View.VISIBLE);
-                prog.setText("Question " + (qIdx + 1) + " / " + qs.size()
-                    + "   •   Score: " + qScore + (right ? "   ✓" : "   ✗"));
+                prog.setText(quizProgText() + (right ? "   ✓" : "   ✗"));
                 showExplain.run();
             });
             quizBox.addView(check, cb);
@@ -2457,9 +2615,11 @@ public class MainActivity extends Activity {
             quizBox.addView(wrow);
             String promptText = "syn".equals(q.mode)
                 ? "Which word is a synonym of “" + w.w + "”?"
-                : "listen".equals(q.mode)
-                    ? "Listen — what does it mean in Bangla?"
-                    : "এর বাংলা অর্থ কোনটি?";
+                : "ant".equals(q.mode)
+                    ? "এর বিপরীত শব্দ কোনটি?"
+                    : "listen".equals(q.mode)
+                        ? "Listen — what does it mean in Bangla?"
+                        : "এর বাংলা অর্থ কোনটি?";
             TextView prompt = tv(promptText, 14.5f, MUTED, false);
             prompt.setPadding(0, dp(4), 0, dp(12));
             quizBox.addView(prompt);
@@ -2492,8 +2652,7 @@ public class MainActivity extends Activity {
                     resultLine.setText(right ? "✓ Correct!" : "✗ Correct answer: " + q.correct);
                     resultLine.setTextColor(right ? ACCENT : RED);
                     resultLine.setVisibility(View.VISIBLE);
-                    prog.setText("Question " + (qIdx + 1) + " / " + qs.size()
-                        + "   •   Score: " + qScore + (right ? "   ✓" : "   ✗"));
+                    prog.setText(quizProgText() + (right ? "   ✓" : "   ✗"));
                     showExplain.run();
                 });
                 btns.add(b);
@@ -2511,6 +2670,7 @@ public class MainActivity extends Activity {
     }
 
     private void renderQuizResult() {
+        cancelAutoNext();
         if (!qLogged) {
             qLogged = true;
             db.logQuiz(System.currentTimeMillis(), qLogMode, qs.size(), qScore);
@@ -2545,7 +2705,7 @@ public class MainActivity extends Activity {
     // -------------------------------------------------------------- Settings
     private String aboutText() {
         String s = "English Vocabulary\nVersion " + APP_VERSION
-            + " (build 6)\nWords: " + data.words.size() + " in the library + "
+            + " (build 7)\nWords: " + data.words.size() + " in the library + "
             + customWords.size() + " in your notebook\nPackage: io.github.dipu69_star.twa"
             + "\nWorks fully offline. No ads, no tracking.";
         if (Content.loaded) {
@@ -2757,6 +2917,7 @@ public class MainActivity extends Activity {
                 st.put("speed", prefs.getString("speed", "normal"));
                 st.put("goal", prefs.getInt("goal", 10));
                 st.put("defLevel", prefs.getString("defLevel", "all"));
+                st.put("quizAutoNext", prefs.getInt("quizAutoNext", 3));
                 root.put("settings", st);
                 root.put("progress", db.progressArray());
                 root.put("custom_words", db.customArray());
@@ -2799,6 +2960,7 @@ public class MainActivity extends Activity {
             ed.putString("speed", st.optString("speed", "normal"));
             ed.putInt("goal", st.optInt("goal", 10));
             ed.putString("defLevel", st.optString("defLevel", "all"));
+            ed.putInt("quizAutoNext", st.optInt("quizAutoNext", prefs.getInt("quizAutoNext", 3)));
         }
         ed.apply();
         if (root.has("progress")) db.replaceProgress(root.optJSONArray("progress"));
