@@ -1,0 +1,266 @@
+[
+{
+  "titleEn": "Parts of Speech",
+  "titleBn": "পদ প্রকরণ — শব্দের শ্রেণিবিভাগ",
+  "introBn": "ইংরেজি বাক্যে প্রতিটি শব্দ তার কাজ অনুযায়ী কোনো না কোনো শ্রেণিতে পড়ে — এগুলোই Parts of Speech। মোট ৮ প্রকার: Noun, Pronoun, Adjective, Verb, Adverb, Preposition, Conjunction ও Interjection।\nকোন শব্দ কোন শ্রেণির, তা বাক্যে শব্দটির ভূমিকা দেখে বুঝতে হয়। যেমন 'water' শব্দটি 'I drink water' বাক্যে Noun, আবার 'Water the plants' বাক্যে Verb। তাই শব্দ মুখস্থ না করে বাক্যে তার কাজ দেখে চেনা শিখুন।",
+  "rules": [
+    "Noun: কোনো ব্যক্তি, স্থান, বস্তু বা ধারণার নাম — Rahim, Dhaka, book, honesty।",
+    "Pronoun: Noun-এর পরিবর্তে বসে — he, she, it, they, this, mine।",
+    "Adjective: Noun বা Pronoun-এর গুণ, সংখ্যা বা অবস্থা বোঝায় — good, three, happy।",
+    "Verb: কাজ, অবস্থা বা ঘটনা বোঝায় — eat, is, become। Verb ছাড়া পূর্ণ বাক্য হয় না।",
+    "Adverb: Verb, Adjective বা অন্য Adverb-কে বিশেষিত করে — quickly, very, yesterday।",
+    "Preposition: Noun/Pronoun-এর সঙ্গে বাক্যের বাকি অংশের সম্পর্ক বোঝায় — in, on, at, by, with।",
+    "Conjunction: দুটি শব্দ, phrase বা বাক্য যোগ করে — and, but, or, because।",
+    "Interjection: হঠাৎ আবেগ প্রকাশ করে — Alas! Hurrah! Wow! Oh!"
+  ],
+  "examples": [
+    {"en": "Honesty is the best policy.", "bn": "সততাই সর্বোত্তম নীতি। (Honesty = Noun)"},
+    {"en": "She is a brilliant student.", "bn": "সে একজন মেধাবী ছাত্রী। (She = Pronoun, brilliant = Adjective)"},
+    {"en": "The baby cried loudly.", "bn": "শিশুটি জোরে কাঁদল। (cried = Verb, loudly = Adverb)"},
+    {"en": "He put the book on the table.", "bn": "সে বইটি টেবিলের ওপর রাখল। (on = Preposition)"},
+    {"en": "Rahim is poor but honest.", "bn": "রহিম গরিব কিন্তু সৎ। (but = Conjunction)"},
+    {"en": "Hurrah! We have won the match.", "bn": "হুররে! আমরা ম্যাচ জিতেছি। (Hurrah = Interjection)"}
+  ]
+},
+{
+  "titleEn": "Tenses",
+  "titleBn": "কাল — কাজের সময়",
+  "introBn": "Tense হলো Verb-এর সেই রূপ, যা দিয়ে কাজটি কোন সময়ে হচ্ছে — বর্তমানে, অতীতে নাকি ভবিষ্যতে — তা বোঝা যায়।\nপ্রধান Tense ৩টি: Present, Past ও Future। প্রতিটি আবার ৪ ভাগে বিভক্ত: Indefinite (Simple), Continuous, Perfect ও Perfect Continuous — সব মিলিয়ে ১২টি Tense।\nনিচে প্রতিটির গঠন (structure) দেওয়া হলো। V1 = verb-এর base form, V2 = past form, V3 = past participle। গঠনগুলো আয়ত্ত করলে যেকোনো বাক্য বানানো ও চেনা সহজ হয়ে যাবে।",
+  "rules": [
+    "Present Indefinite: Subject + V1 (he/she/it হলে V1-এর সঙ্গে s/es)। অভ্যাসগত কাজ ও চিরন্তন সত্যে ব্যবহৃত হয়। Present Continuous: Subject + am/is/are + V1-ing। এখন চলছে এমন কাজে।",
+    "Present Perfect: Subject + have/has + V3। সদ্য শেষ হওয়া বা ফল বর্তমানে আছে এমন কাজে। Present Perfect Continuous: Subject + have been/has been + V1-ing + since/for। কোনো সময় ধরে চলমান কাজে।",
+    "Past Indefinite: Subject + V2। অতীতে শেষ হয়ে যাওয়া কাজে। Past Continuous: Subject + was/were + V1-ing। অতীতের কোনো মুহূর্তে চলছিল এমন কাজে।",
+    "Past Perfect: Subject + had + V3। অতীতের দুটি কাজের মধ্যে যেটি আগে ঘটেছে। Past Perfect Continuous: Subject + had been + V1-ing + since/for। অতীতে কোনো সময় ধরে চলছিল এমন কাজে।",
+    "Future Indefinite: Subject + shall/will + V1। ভবিষ্যতের সাধারণ কাজে। Future Continuous: Subject + shall be/will be + V1-ing। ভবিষ্যতে চলতে থাকবে এমন কাজে।",
+    "Future Perfect: Subject + shall have/will have + V3। ভবিষ্যতের কোনো সময়ের আগেই শেষ হয়ে যাবে এমন কাজে। Future Perfect Continuous: Subject + shall have been/will have been + V1-ing + for।",
+    "Since বসে নির্দিষ্ট সময়বিন্দুর আগে (since morning, since 2010); For বসে সময়ের পরিমাণের আগে (for two hours, for three days)।"
+  ],
+  "examples": [
+    {"en": "I go to school every day.", "bn": "আমি প্রতিদিন স্কুলে যাই। (Present Indefinite)"},
+    {"en": "She is reading a book now.", "bn": "সে এখন একটি বই পড়ছে। (Present Continuous)"},
+    {"en": "I have just finished my homework.", "bn": "আমি এইমাত্র বাড়ির কাজ শেষ করেছি। (Present Perfect)"},
+    {"en": "It has been raining since morning.", "bn": "সকাল থেকে বৃষ্টি হচ্ছে। (Present Perfect Continuous)"},
+    {"en": "He went to Dhaka yesterday.", "bn": "সে গতকাল ঢাকায় গিয়েছিল। (Past Indefinite)"},
+    {"en": "They were playing football at that time.", "bn": "তারা তখন ফুটবল খেলছিল। (Past Continuous)"},
+    {"en": "The train had left before we reached the station.", "bn": "আমরা স্টেশনে পৌঁছানোর আগেই ট্রেন ছেড়ে গিয়েছিল। (Past Perfect)"},
+    {"en": "We shall have completed the work by tomorrow.", "bn": "আগামীকালের মধ্যে আমরা কাজটি শেষ করে ফেলব। (Future Perfect)"}
+  ]
+},
+{
+  "titleEn": "Articles",
+  "titleBn": "A, An, The — এর ব্যবহার",
+  "introBn": "A, An ও The — এই তিনটি শব্দকে Article বলে। Article আসলে এক ধরনের Adjective, যা Noun-এর আগে বসে সেটি নির্দিষ্ট নাকি অনির্দিষ্ট তা বোঝায়।\nA ও An হলো Indefinite Article (অনির্দিষ্ট), আর The হলো Definite Article (নির্দিষ্ট)। বাংলায় Article-এর সরাসরি অনুবাদ নেই, তাই নিয়মগুলো উদাহরণসহ শেখাই সবচেয়ে ভালো উপায়।",
+  "rules": [
+    "ব্যঞ্জনধ্বনি দিয়ে শুরু হওয়া একবচন countable Noun-এর আগে 'a' বসে: a book, a pen, a university (university-র উচ্চারণ 'ইউ' — ব্যঞ্জনধ্বনি, তাই a)।",
+    "স্বরধ্বনি দিয়ে শুরু হলে 'an' বসে: an apple, an egg, an honest man (honest-এর h অনুচ্চারিত), an hour।",
+    "নির্দিষ্ট কোনো ব্যক্তি বা বস্তু বোঝাতে 'the' বসে: The man in the blue shirt is my teacher.",
+    "একবার উল্লেখ করা Noun দ্বিতীয়বার এলে 'the' হয়: I saw a dog. The dog was black.",
+    "পৃথিবীতে একটিমাত্র আছে এমন জিনিসের আগে the: the sun, the moon, the earth, the sky।",
+    "নদী, সাগর, পত্রিকা ও বাদ্যযন্ত্রের নামের আগে the বসে: the Padma, the Bay of Bengal, the Daily Star, the piano।",
+    "Superlative degree-এর আগে the বসে: the best student, the tallest building।",
+    "ভাষা, খেলাধুলা, বিষয় (subject) ও খাবারের (meal) নামের আগে সাধারণত Article বসে না: He speaks Bangla. We play cricket. I study mathematics."
+  ],
+  "examples": [
+    {"en": "He is a teacher in an English school.", "bn": "তিনি একটি ইংরেজি স্কুলের শিক্ষক।"},
+    {"en": "I waited for an hour at the station.", "bn": "আমি স্টেশনে এক ঘণ্টা অপেক্ষা করেছিলাম।"},
+    {"en": "The sun rises in the east.", "bn": "সূর্য পূর্বদিকে ওঠে।"},
+    {"en": "She bought a pen. The pen writes well.", "bn": "সে একটি কলম কিনল। কলমটি ভালো লেখে।"},
+    {"en": "Rahim is the best player in our team.", "bn": "রহিম আমাদের দলের সেরা খেলোয়াড়।"},
+    {"en": "The Padma is a big river.", "bn": "পদ্মা একটি বড় নদী।"},
+    {"en": "We had dinner at eight o'clock.", "bn": "আমরা রাত আটটায় রাতের খাবার খেলাম। (meal-এর আগে Article নেই)"}
+  ]
+},
+{
+  "titleEn": "Prepositions",
+  "titleBn": "সম্পর্কসূচক অব্যয় — in, on, at ইত্যাদি",
+  "introBn": "Preposition হলো এমন শব্দ যা Noun বা Pronoun-এর আগে বসে সময়, স্থান, দিক বা সম্পর্ক বোঝায়। ইংরেজিতে Preposition-এর ভুল ব্যবহার সবচেয়ে বেশি হয়, কারণ বাংলার বিভক্তি দিয়ে সবসময় মিলিয়ে নেওয়া যায় না।\nসবচেয়ে দরকারি নিয়মগুলো হলো সময় ও স্থানের ক্ষেত্রে at, on, in-এর পার্থক্য এবং since/for, between/among, by/with-এর ব্যবহার।",
+  "rules": [
+    "সময়ের ক্ষেত্রে: নির্দিষ্ট মুহূর্তে at (at 5 pm, at night), দিন/তারিখে on (on Friday, on 15 August), মাস/বছর/ঋতুতে in (in June, in 2024, in winter)।",
+    "স্থানের ক্ষেত্রে: ছোট নির্দিষ্ট জায়গায় at (at home, at the door), কোনো তলের ওপরে on (on the table, on the wall), বড় এলাকা বা ভেতরে in (in Dhaka, in the room)।",
+    "By বসে কারক/মাধ্যম বোঝাতে (by bus, written by Nazrul); With বসে সঙ্গ বা যন্ত্র বোঝাতে (with my friend, cut with a knife)।",
+    "Since নির্দিষ্ট সময়বিন্দু থেকে (since Monday); For সময়ের পরিমাণ জুড়ে (for three days)। Perfect ও Perfect Continuous Tense-এ এদের ব্যবহার হয়।",
+    "Between দুজনের/দুটির মধ্যে; Among দুইয়ের বেশি জনের/জিনিসের মধ্যে: between Rahim and Karim; among the students।",
+    "To গতি/গন্তব্য বোঝায় (go to school); From উৎস/শুরু বোঝায় (from Dhaka); Into ভেতরে প্রবেশ বোঝায় (jump into the river)।",
+    "Above শুধু ওপরে (ছোঁয়া ছাড়া); Over ওপরে আচ্ছাদন বা অতিক্রম বোঝায় (a bridge over the river)। Under/Below নিচে বোঝায়।",
+    "Beside মানে পাশে (sit beside me); Besides মানে এছাড়াও (besides Bangla, he knows English)।"
+  ],
+  "examples": [
+    {"en": "The class starts at 9 o'clock in the morning.", "bn": "ক্লাস শুরু হয় সকাল ৯টায়।"},
+    {"en": "He was born on Friday, in June 2010.", "bn": "সে ২০১০ সালের জুন মাসে শুক্রবারে জন্মেছিল।"},
+    {"en": "The book is on the table in my room.", "bn": "বইটি আমার ঘরে টেবিলের ওপর আছে।"},
+    {"en": "We travelled to Cox's Bazar by bus.", "bn": "আমরা বাসে করে কক্সবাজার গিয়েছিলাম।"},
+    {"en": "She has been ill since Sunday.", "bn": "সে রবিবার থেকে অসুস্থ।"},
+    {"en": "Divide the mangoes among the children.", "bn": "আমগুলো শিশুদের মধ্যে ভাগ করে দাও।"},
+    {"en": "He sat beside his mother.", "bn": "সে তার মায়ের পাশে বসল।"},
+    {"en": "The cat jumped into the box.", "bn": "বেড়ালটি বাক্সের ভেতর লাফ দিয়ে ঢুকল।"}
+  ]
+},
+{
+  "titleEn": "Subject-Verb Agreement",
+  "titleBn": "কর্তা ও ক্রিয়ার সামঞ্জস্য",
+  "introBn": "ইংরেজিতে Verb-এর রূপ Subject-এর number (একবচন/বহুবচন) ও person (first/second/third) অনুযায়ী বদলায় — একেই Subject-Verb Agreement বলে।\nমূল নিয়ম একটাই: একবচন Subject হলে একবচন Verb, বহুবচন Subject হলে বহুবচন Verb। তবে কিছু বিশেষ ক্ষেত্রে (each, everyone, or/nor, uncountable noun ইত্যাদি) শিক্ষার্থীরা প্রায়ই ভুল করে — সেগুলোই এখানে দেওয়া হলো।",
+  "rules": [
+    "একবচন Subject + একবচন Verb (is/was/has, verb-এর সঙ্গে s/es): He plays football. বহুবচন Subject + বহুবচন Verb (are/were/have): They play football.",
+    "And দিয়ে যুক্ত দুটি Subject সাধারণত বহুবচন Verb নেয়: Rahim and Karim are friends.",
+    "Or / Either...or / Neither...nor থাকলে Verb কাছের Subject অনুযায়ী হয়: Neither the teacher nor the students were present.",
+    "Each, every, everyone, someone, nobody, either, neither — এগুলো একবচন, তাই একবচন Verb বসে: Everyone was happy. Each boy has a book.",
+    "Uncountable Noun (water, rice, information, advice, news) একবচন Verb নেয়: The news is good. This information is useful.",
+    "দূরত্ব, টাকার পরিমাণ বা সময় একটি একক হিসেবে বোঝালে একবচন Verb হয়: Ten kilometres is a long way. Five hundred taka is enough.",
+    "বই, সিনেমা বা দেশের নাম বহুবচনের মতো দেখালেও একবচন হতে পারে: 'The Arabian Nights' is a famous book. The United States is a rich country.",
+    "Subject-এর সঙ্গে with, along with, as well as, together with থাকলে Verb মূল Subject অনুযায়ী হয়: The teacher, along with the students, was present."
+  ],
+  "examples": [
+    {"en": "The boy runs fast, but the girls run faster.", "bn": "ছেলেটি দ্রুত দৌড়ায়, কিন্তু মেয়েরা আরও দ্রুত দৌড়ায়।"},
+    {"en": "Each of the students has a dictionary.", "bn": "ছাত্রদের প্রত্যেকের একটি করে অভিধান আছে।"},
+    {"en": "Neither Rina nor her sisters were at home.", "bn": "রিনা কিংবা তার বোনেরা কেউই বাড়িতে ছিল না।"},
+    {"en": "The quality of the mangoes is good.", "bn": "আমগুলোর মান ভালো। (Subject 'quality' একবচন)"},
+    {"en": "My advice was helpful to them.", "bn": "আমার পরামর্শ তাদের কাজে লেগেছিল।"},
+    {"en": "The captain, with his players, was practising.", "bn": "অধিনায়ক তার খেলোয়াড়দের সঙ্গে অনুশীলন করছিল।"},
+    {"en": "There are many books on the shelf.", "bn": "তাকে অনেক বই আছে। ('There'-এর পরের Noun অনুযায়ী Verb হয়)"}
+  ]
+},
+{
+  "titleEn": "Sentence Structure",
+  "titleBn": "বাক্যের গঠন",
+  "introBn": "প্রতিটি ইংরেজি বাক্যের প্রাণ হলো Subject (কর্তা) ও Verb (ক্রিয়া)। এর সঙ্গে Object (কর্ম), Complement (পরিপূরক) ও Adverbial যুক্ত হয়ে বাক্যের নানা গঠন তৈরি হয়।\nগঠন অনুযায়ী বাক্য ৩ প্রকার: Simple (একটি মাত্র clause), Compound (and/but/or দিয়ে যুক্ত দুই বা ততোধিক স্বাধীন clause) ও Complex (একটি প্রধান clause ও এক বা একাধিক subordinate clause)। অর্থ অনুযায়ী বাক্য ৫ প্রকার: Assertive, Interrogative, Imperative, Optative ও Exclamatory।",
+  "rules": [
+    "মৌলিক গঠন: Subject + Verb + Object (SVO) — I eat rice. বাংলার SOV (আমি ভাত খাই) গঠনের সঙ্গে গুলিয়ে ফেলবেন না।",
+    "পাঁচটি মৌলিক pattern: SV (Birds fly), SVO (She reads books), SVC (He is a doctor), SVOO (Father gave me a pen), SVOC (We made him captain)।",
+    "Simple Sentence-এ একটি মাত্র finite verb থাকে: Walking in the morning is good for health.",
+    "Compound Sentence-এ দুটি স্বাধীন clause and, but, or, so দিয়ে যুক্ত হয়: He is poor but he is happy.",
+    "Complex Sentence-এ subordinate clause থাকে যা when, because, if, that, who ইত্যাদি দিয়ে শুরু হয়: I know that he is honest.",
+    "প্রশ্নবোধক বাক্যে সাহায্যকারী verb Subject-এর আগে আসে: Do you know him? Are they coming?",
+    "আদেশ/অনুরোধের বাক্য (Imperative) Subject ছাড়া Verb দিয়ে শুরু হয়: Open the door. Please sit down."
+  ],
+  "examples": [
+    {"en": "The sun rises in the east.", "bn": "সূর্য পূর্বদিকে ওঠে। (SV + Adverbial)"},
+    {"en": "My mother cooks delicious food.", "bn": "আমার মা সুস্বাদু খাবার রাঁধেন। (SVO)"},
+    {"en": "The teacher gave us homework.", "bn": "শিক্ষক আমাদের বাড়ির কাজ দিলেন। (SVOO)"},
+    {"en": "He worked hard, but he failed.", "bn": "সে কঠোর পরিশ্রম করেছিল, কিন্তু ব্যর্থ হয়েছিল। (Compound)"},
+    {"en": "When it rains, we stay at home.", "bn": "বৃষ্টি হলে আমরা বাড়িতে থাকি। (Complex)"},
+    {"en": "What a beautiful garden it is!", "bn": "কী সুন্দর বাগান এটা! (Exclamatory)"},
+    {"en": "May you live long.", "bn": "তুমি দীর্ঘজীবী হও। (Optative)"}
+  ]
+},
+{
+  "titleEn": "Active and Passive Voice",
+  "titleBn": "কর্তৃবাচ্য ও কর্মবাচ্য",
+  "introBn": "Subject নিজে কাজটি করলে Active Voice, আর Subject-এর ওপর কাজটি করা হলে Passive Voice হয়। Passive-এ বাক্যের Object Subject হয়ে যায় এবং মূল Verb-এর past participle (V3) রূপ বসে, তার আগে tense অনুযায়ী be-verb বসাতে হয়।\nকাজটি কে করেছে তা অজানা, গুরুত্বহীন বা বলতে না চাইলে Passive ব্যবহার করা হয়: 'The bridge was built in 1990.'",
+  "rules": [
+    "গঠন: নতুন Subject (আগের Object) + be-verb (tense অনুযায়ী) + V3 + by + আগের Subject। যেমন: He wrote a letter → A letter was written by him.",
+    "Present Indefinite: am/is/are + V3। Past Indefinite: was/were + V3। Future Indefinite: shall be/will be + V3।",
+    "Continuous Tense-এ be-এর পরে being যোগ হয়: is being built, was being built।",
+    "Perfect Tense-এ been যোগ হয়: has been done, had been done, will have been done।",
+    "Modal verb-এর পর be + V3 বসে: The work must be finished. It can be solved.",
+    "Intransitive verb (যার object নেই: sleep, die, arrive) -এর Passive হয় না।",
+    "Imperative বাক্যের Passive-এ Let ব্যবহার হয়: Open the door → Let the door be opened. / Please-এর ক্ষেত্রে 'You are requested to...'।",
+    "কর্তা অজানা বা অপ্রয়োজনীয় হলে by-phrase বাদ দেওয়া যায়: English is spoken all over the world."
+  ],
+  "examples": [
+    {"en": "He helps the poor. → The poor are helped by him.", "bn": "সে গরিবদের সাহায্য করে। → গরিবদের তার দ্বারা সাহায্য করা হয়।"},
+    {"en": "I saw a snake. → A snake was seen by me.", "bn": "আমি একটি সাপ দেখেছিলাম।"},
+    {"en": "They are building a new school. → A new school is being built.", "bn": "তারা একটি নতুন স্কুল তৈরি করছে।"},
+    {"en": "She has written a poem. → A poem has been written by her.", "bn": "সে একটি কবিতা লিখেছে।"},
+    {"en": "Close the window. → Let the window be closed.", "bn": "জানালাটা বন্ধ করো।"},
+    {"en": "We must respect our parents. → Our parents must be respected.", "bn": "আমাদের অবশ্যই বাবা-মাকে সম্মান করতে হবে।"},
+    {"en": "Rice is grown in Bangladesh. (কে চাষ করে তা বলা হয়নি)", "bn": "বাংলাদেশে ধান চাষ হয়।"}
+  ]
+},
+{
+  "titleEn": "Direct and Indirect Speech",
+  "titleBn": "প্রত্যক্ষ ও পরোক্ষ উক্তি (Narration)",
+  "introBn": "কারো কথা হুবহু তুলে ধরলে Direct Speech (ইনভার্টেড কমার ভেতরে), আর নিজের ভাষায় বললে Indirect বা Reported Speech হয়।\nIndirect করার সময় মূলত তিনটি পরিবর্তন ঘটে: (১) Reporting verb অতীতে (said/told) থাকলে বাক্যের tense এক ধাপ পিছিয়ে যায়, (২) Pronoun বক্তা ও শ্রোতা অনুযায়ী বদলায়, (৩) সময় ও স্থানের শব্দগুলো (now, today, here) দূরবর্তী রূপ নেয় (then, that day, there)।",
+  "rules": [
+    "Tense পিছিয়ে যায়: Present → Past (am/is → was, go → went), Present Perfect → Past Perfect (have done → had done), Past Indefinite → Past Perfect, will → would, can → could, may → might।",
+    "সময়ের শব্দের পরিবর্তন: now → then, today → that day, yesterday → the previous day, tomorrow → the next day, ago → before, here → there, this → that।",
+    "বক্তব্য (Assertive) জানাতে reporting verb হয় said / told + that: He said that he was ill. (কাউকে বললে told + object: He told me that...)",
+    "প্রশ্নের ক্ষেত্রে asked + if/whether (yes-no প্রশ্নে) অথবা প্রশ্নশব্দটি নিজেই (wh-প্রশ্নে), এবং বাক্য প্রশ্নের গঠন হারিয়ে সাধারণ গঠন নেয়: He asked me where I lived.",
+    "আদেশ/অনুরোধে ordered / requested / advised + to + verb: The teacher ordered the boys to keep quiet. নিষেধে not to: He told me not to go there.",
+    "Reporting verb বর্তমান বা ভবিষ্যতে থাকলে (says, will say) ভেতরের tense বদলায় না: He says that he is busy.",
+    "চিরন্তন সত্য বা অভ্যাসগত সত্য বললে tense বদলায় না: The teacher said that the earth moves round the sun."
+  ],
+  "examples": [
+    {"en": "Direct: Rahim said, \"I am busy now.\" → Indirect: Rahim said that he was busy then.", "bn": "রহিম বলল যে সে তখন ব্যস্ত।"},
+    {"en": "Direct: She said to me, \"I have lost my pen.\" → Indirect: She told me that she had lost her pen.", "bn": "সে আমাকে বলল যে সে তার কলম হারিয়েছে।"},
+    {"en": "Direct: He said, \"I will go tomorrow.\" → Indirect: He said that he would go the next day.", "bn": "সে বলল যে সে পরদিন যাবে।"},
+    {"en": "Direct: Mother said to me, \"Are you ill?\" → Indirect: Mother asked me if I was ill.", "bn": "মা আমাকে জিজ্ঞাসা করলেন আমি অসুস্থ কিনা।"},
+    {"en": "Direct: He said to me, \"Where do you live?\" → Indirect: He asked me where I lived.", "bn": "সে আমাকে জিজ্ঞাসা করল আমি কোথায় থাকি।"},
+    {"en": "Direct: The doctor said to him, \"Do not smoke.\" → Indirect: The doctor advised him not to smoke.", "bn": "ডাক্তার তাকে ধূমপান না করার পরামর্শ দিলেন।"},
+    {"en": "Direct: They said, \"We won the match yesterday.\" → Indirect: They said that they had won the match the previous day.", "bn": "তারা বলল যে তারা আগের দিন ম্যাচ জিতেছিল।"}
+  ]
+},
+{
+  "titleEn": "Conditional Sentences",
+  "titleBn": "শর্তবাচক বাক্য (If যুক্ত বাক্য)",
+  "introBn": "যে বাক্যে একটি কাজ আরেকটি কাজের শর্তের ওপর নির্ভর করে, তাকে Conditional Sentence বলে। If-যুক্ত অংশটি হলো শর্ত (condition), বাকি অংশটি ফল (result)।\nশর্ত বাস্তব নাকি কাল্পনিক, এবং সময় বর্তমান, ভবিষ্যৎ নাকি অতীত — তার ওপর ভিত্তি করে Conditional প্রধানত ৪ প্রকার। প্রতিটির গঠন আলাদা, তাই গঠন দেখে চেনা শিখুন।",
+  "rules": [
+    "Zero Conditional — If + Present Indefinite, Present Indefinite। বৈজ্ঞানিক সত্য ও সাধারণ নিয়মে: If you heat ice, it melts.",
+    "First Conditional — If + Present Indefinite, Future Indefinite (will + verb)। ভবিষ্যতে সম্ভব এমন শর্তে: If it rains, we will stay at home.",
+    "Second Conditional — If + Past Indefinite, would + verb-এর base form। বর্তমানের কাল্পনিক/অসম্ভব শর্তে: If I were a bird, I would fly. (সব Subject-এর সঙ্গে were বসে)",
+    "Third Conditional — If + Past Perfect (had + V3), would have + V3। অতীতে ঘটেনি এমন কাজের অনুশোচনায়: If you had studied, you would have passed.",
+    "If-অংশে কখনোই will বসে না (সাধারণ নিয়মে): If it will rain ✗ → If it rains ✓।",
+    "Unless মানে 'if...not' (যদি না): Unless you work hard, you will fail. = If you do not work hard, you will fail."
+  ],
+  "examples": [
+    {"en": "If you press the button, the machine starts.", "bn": "বোতাম চাপলে মেশিন চালু হয়। (Zero Conditional)"},
+    {"en": "If he comes, I will tell him everything.", "bn": "সে এলে আমি তাকে সব বলব। (First Conditional)"},
+    {"en": "If I had a lot of money, I would help the poor.", "bn": "আমার অনেক টাকা থাকলে আমি গরিবদের সাহায্য করতাম। (Second Conditional — কাল্পনিক)"},
+    {"en": "If I were you, I would accept the offer.", "bn": "আমি তুমি হলে প্রস্তাবটি গ্রহণ করতাম।"},
+    {"en": "If she had run fast, she would have caught the bus.", "bn": "সে জোরে দৌড়ালে বাস ধরতে পারত। (Third Conditional — অতীতের অনুশোচনা)"},
+    {"en": "Unless you hurry, you will miss the train.", "bn": "তাড়াতাড়ি না করলে ট্রেন মিস করবে।"},
+    {"en": "If we had started earlier, we could have finished the work.", "bn": "আগে শুরু করলে আমরা কাজটি শেষ করতে পারতাম।"}
+  ]
+},
+{
+  "titleEn": "Modal Verbs",
+  "titleBn": "সহায়ক ক্রিয়া — can, may, must ইত্যাদি",
+  "introBn": "Modal Verb হলো এক বিশেষ ধরনের সাহায্যকারী verb যা মূল verb-এর সঙ্গে বসে সম্ভাবনা, অনুমতি, ক্ষমতা, বাধ্যবাধকতা বা পরামর্শের মতো মনোভাব প্রকাশ করে। প্রধান modal গুলো: can, could, may, might, shall, will, would, should, ought to, must, need, dare, used to।\nModal-এর পর সবসময় মূল verb-এর base form বসে এবং modal কখনো s/es নেয় না: He can swim. (He can swims ✗)",
+  "rules": [
+    "Can: ক্ষমতা ও অনানুষ্ঠানিক অনুমতি — I can speak English. Can I go now? Could: can-এর অতীত রূপ ও ভদ্র অনুরোধ — Could you help me?",
+    "May: আনুষ্ঠানিক অনুমতি ও সম্ভাবনা — May I come in? It may rain today. Might: কম সম্ভাবনা — He might come.",
+    "Shall: I/we-এর সঙ্গে ভবিষ্যৎ ও প্রস্তাব — Shall we start? Will: অন্য person-এর সঙ্গে ভবিষ্যৎ ও সিদ্ধান্ত — He will win.",
+    "Should / Ought to: কর্তব্য ও পরামর্শ — You should respect your teachers. We ought to help the poor.",
+    "Must: জোর বাধ্যবাধকতা ও নিশ্চিত সিদ্ধান্ত — You must wear a uniform. He must be tired.",
+    "Would: অতীতের অভ্যাস, ভদ্র অনুরোধ ও conditional-এর ফল — Would you pass the salt? In my childhood, I would swim daily.",
+    "Used to: অতীতের নিয়মিত অভ্যাস যা এখন নেই — I used to play cricket. (এখন আর খেলি না)",
+    "Need ও dare সাধারণ বাক্যে modal-এর মতো (need not, dare not) এবং প্রশ্নে সাহায্যকারী হিসেবেও ব্যবহৃত হয়: You need not worry."
+  ],
+  "examples": [
+    {"en": "She can speak three languages.", "bn": "সে তিনটি ভাষায় কথা বলতে পারে।"},
+    {"en": "May I use your phone, please?", "bn": "আমি কি আপনার ফোনটি ব্যবহার করতে পারি?"},
+    {"en": "It is cloudy. It might rain.", "bn": "আকাশ মেঘলা। বৃষ্টি হতে পারে।"},
+    {"en": "Students must obey the rules of the school.", "bn": "ছাত্রদের অবশ্যই স্কুলের নিয়ম মানতে হবে।"},
+    {"en": "You look ill. You should see a doctor.", "bn": "তোমাকে অসুস্থ দেখাচ্ছে। তোমার ডাক্তার দেখানো উচিত।"},
+    {"en": "Would you mind opening the window?", "bn": "আপনি কি জানালাটা খুলে দেবেন? (ভদ্র অনুরোধ)"},
+    {"en": "My grandfather used to tell us stories.", "bn": "আমার দাদা আমাদের গল্প শোনাতেন। (অতীতের অভ্যাস)"},
+    {"en": "You need not wait for me.", "bn": "তোমার আমার জন্য অপেক্ষা করার দরকার নেই।"}
+  ]
+},
+{
+  "titleEn": "Common Grammar Mistakes",
+  "titleBn": "যেসব ভুল প্রায় সবাই করে",
+  "introBn": "বাংলা ভাষার গঠনের প্রভাবে বাংলাদেশি শিক্ষার্থীরা কিছু নির্দিষ্ট ভুল বারবার করে। এই ভুলগুলো চিনে রাখলে পরীক্ষা ও বাস্তব জীবনে লেখা ও বলা — দুটোতেই অনেক উন্নতি হবে।\nনিচে প্রতিটি নিয়মে ভুল রূপ ও শুদ্ধ রূপ পাশাপাশি দেওয়া হলো। উদাহরণগুলোতে শুদ্ধ বাক্যটি দেওয়া আছে।",
+  "rules": [
+    "He don't ✗ → He doesn't ✓। He/She/It-এর সঙ্গে does বসে এবং মূল verb base form থাকে: She does not like tea.",
+    "I am agree ✗ → I agree ✓। Agree নিজেই verb, এর আগে am/is বসে না। একইভাবে: I am happy ✓ কিন্তু I am agree ✗।",
+    "Discuss about ✗ → Discuss ✓। Discuss, describe, reach, order (ক্রয়াদেশ অর্থে) — এদের পরে সরাসরি object বসে, preposition নয়: We discussed the problem.",
+    "One of my friend ✗ → One of my friends ✓। 'One of'-এর পর plural noun + singular verb: One of my friends is a doctor.",
+    "Return back ✗ → Return ✓। Return মানেই 'ফিরে যাওয়া/আসা', back অতিরিক্ত। একইভাবে repeat again ✗ → repeat ✓।",
+    "More better ✗ → Better ✓। Comparative-এর সঙ্গে more বসে না (double comparative হয়)। শুদ্ধ: This is better than that.",
+    "Married with ✗ → Married to ✓। He got married to a teacher. একইভাবে angry with a person কিন্তু angry at a thing।",
+    "Since ও For-এর ভুল: নির্দিষ্ট সময়বিন্দুতে since (since 2015), পরিমাণে for (for five years)। I am waiting here since two hours ✗ → for two hours ✓।",
+    "তথ্য অর্থে informations ✗ → information ✓। Advice, information, furniture, luggage — এগুলো uncountable, s বসে না ও plural হয় না।",
+    "পরোক্ষ প্রশ্নে verb আগায় না: I don't know where does he live ✗ → I don't know where he lives ✓।"
+  ],
+  "examples": [
+    {"en": "He does not know the answer.", "bn": "শুদ্ধ রূপ। ভুল: He don't know the answer."},
+    {"en": "I agree with you completely.", "bn": "আমি তোমার সঙ্গে পুরোপুরি একমত। ভুল: I am agree with you."},
+    {"en": "One of my friends lives in Sylhet.", "bn": "আমার বন্ধুদের একজন সিলেটে থাকে। ভুল: One of my friend..."},
+    {"en": "We discussed the matter for an hour.", "bn": "আমরা এক ঘণ্টা বিষয়টি নিয়ে আলোচনা করলাম। ভুল: discussed about the matter."},
+    {"en": "She got married to a doctor.", "bn": "তিনি একজন ডাক্তারকে বিয়ে করেছেন। ভুল: married with a doctor."},
+    {"en": "He has been living here for ten years.", "bn": "সে দশ বছর ধরে এখানে বাস করছে। ভুল: since ten years."},
+    {"en": "Do you know where he lives?", "bn": "তুমি কি জানো সে কোথায় থাকে? ভুল: where does he live (পরোক্ষ প্রশ্নে)।"},
+    {"en": "This book is better than that one.", "bn": "এই বইটি ওটার চেয়ে ভালো। ভুল: more better."}
+  ]
+}
+]

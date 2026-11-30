@@ -13,6 +13,9 @@ package name, same signing key).
   search history, recently viewed, quiz log, activity days)
 - `Srs.java` — pure spaced-repetition scheduling (SM-2-lite), unit-tested
   on the JVM together with the search ranking
+- `Content.java` — lazy parser for the learning-content assets:
+  `grammar.json` (11 topics), `idioms.json` (118), `phrasal.json` (121),
+  `conversations.json` (20 dialogues), all bundled offline
 
 ## Features
 - 2,935 words, fully offline: Bangla meaning, Bangla pronunciation, IPA,

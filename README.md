@@ -31,6 +31,8 @@ in place and keeps your favourites.
 - Personal notebook: add your own words and folders
 - Pronunciation with US/UK accent and slow playback
 - Light / Dark / System themes, seasonal snow & ember effects
+- Learn modules: Grammar (11 topics explained in Bangla), 118 Idioms,
+  121 Phrasal Verbs, and 20 Speaking-practice dialogues — all offline
 - Backup & restore, batch vocabulary import (JSON/CSV) — no ads, no
   account, no tracking
 

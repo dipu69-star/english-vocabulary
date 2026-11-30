@@ -63,7 +63,7 @@ import java.util.regex.Pattern;
  * normal phones.
  */
 public class MainActivity extends Activity {
-    static final String APP_VERSION = "2.0";
+    static final String APP_VERSION = "2.1";
     private static final String PREFS = "vocab";
     private static final int PAGE = 80;
     private static final int REQ_EXPORT = 41, REQ_RESTORE = 42, REQ_IMPORT = 43;
@@ -93,6 +93,12 @@ public class MainActivity extends Activity {
 
     // Home dashboard
     private LinearLayout homeBox;
+
+    // Phase 2 content modules (grammar / idioms / phrasal verbs / speaking)
+    private final TextView[] learnSubs = new TextView[4];
+    private boolean contentLoading = false;
+    private final List<Runnable> contentWaiters = new ArrayList<>();
+    private TextView aboutView;
 
     // Library state
     private String selCat = "all", selLevel = "all", query = "";
@@ -642,6 +648,37 @@ public class MainActivity extends Activity {
             refreshLibrary();
         });
         homeBox.addView(nb);
+
+        // Learn more — Phase 2 content modules
+        homeBox.addView(sectionTitle("LEARN MORE"));
+        final String[][] mods = {
+            {"📘", "Grammar", "11 topics, explained in Bangla"},
+            {"💬", "Idioms", "Common idioms with meanings"},
+            {"🔗", "Phrasal Verbs", "Everyday phrasal verbs"},
+            {"🗣️", "Speaking Practice", "Daily conversations with audio"},
+        };
+        for (int r = 0; r < 2; r++) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            for (int c = 0; c < 2; c++) {
+                final int idx = r * 2 + c;
+                LinearLayout card = new LinearLayout(this);
+                card.setOrientation(LinearLayout.VERTICAL);
+                card.setBackground(cardBg(SURFACE, 14));
+                card.setPadding(dp(14), dp(12), dp(14), dp(12));
+                card.addView(tv(mods[idx][0] + "  " + mods[idx][1], 15.5f, TEXT, true));
+                TextView sub = tv(mods[idx][2], 12, MUTED, false);
+                sub.setPadding(0, dp(3), 0, 0);
+                card.addView(sub);
+                learnSubs[idx] = sub;
+                card.setOnClickListener(v -> openModule(idx));
+                LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, -2, 1f);
+                if (c == 1) cp.setMargins(dp(10), 0, 0, 0);
+                row.addView(card, cp);
+            }
+            homeBox.addView(row, lp(-1, -2, 0, 0, 0, r == 0 ? 10 : 0));
+        }
+        if (Content.loaded) updateLearnCounts();
     }
 
     /** 5-question mixed quiz from due words first, then new words; random fill if short. */
@@ -667,6 +704,373 @@ public class MainActivity extends Activity {
         if (pool.isEmpty()) { toast("No words available yet"); return; }
         switchTab(4);
         startQuiz(pool, "mixed");
+    }
+
+    // --------------------------------------- Phase 2: content modules
+    /** Parse the bundled content JSON once, off the UI thread; queue callers. */
+    private void ensureContent(final Runnable onReady) {
+        if (Content.loaded) { onReady.run(); return; }
+        contentWaiters.add(onReady);
+        if (contentLoading) return;
+        contentLoading = true;
+        new Thread(() -> {
+            Content.load(this);
+            ui.post(() -> {
+                contentLoading = false;
+                List<Runnable> rs = new ArrayList<>(contentWaiters);
+                contentWaiters.clear();
+                for (Runnable r : rs) r.run();
+            });
+        }).start();
+    }
+
+    private void updateLearnCounts() {
+        if (!Content.loaded) return;
+        String[] subs = {
+            Content.grammar.size() + " topics, explained in Bangla",
+            Content.idioms.size() + " idioms with examples",
+            Content.phrasals.size() + " phrasal verbs with examples",
+            Content.dialogues.size() + " everyday dialogues",
+        };
+        for (int i = 0; i < 4; i++) {
+            if (learnSubs[i] != null) learnSubs[i].setText(subs[i]);
+        }
+    }
+
+    private void openModule(final int idx) {
+        if (!Content.loaded) toast("Loading content…");
+        ensureContent(() -> {
+            updateLearnCounts();
+            switch (idx) {
+                case 0: showGrammarList(); break;
+                case 1: showIdiomPanel(); break;
+                case 2: showPhrasalPanel(); break;
+                default: showSpeakingPanel(); break;
+            }
+        });
+    }
+
+    /** Speak several lines in sequence (QUEUE_ADD); the button shows
+     *  "Playing…" and restores when the last line finishes. */
+    private void speakAll(List<String> lines, Button btn) {
+        if (!ttsReady || tts == null) {
+            toast("Audio not available on this device");
+            return;
+        }
+        if (lines.isEmpty()) return;
+        applyTtsSettings();
+        if (btn != null) {
+            speakingBtn = btn;
+            speakingBtnText = btn.getText().toString();
+            btn.setTag("u" + (speakGen + lines.size()));
+            btn.setText("🔊 Playing…");
+        }
+        for (int i = 0; i < lines.size(); i++) {
+            String id = "u" + (++speakGen);
+            tts.speak(lines.get(i),
+                i == 0 ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, null, id);
+        }
+    }
+
+    private Button speakBtn(final String text) {
+        Button b = pillButton("🔊", SURFACE2, TEXT);
+        b.setOnClickListener(v -> speak(text, b));
+        return b;
+    }
+
+    private EditText searchField(String hint) {
+        EditText e = new EditText(this);
+        e.setHint(hint);
+        e.setHintTextColor(HINT);
+        e.setTextColor(TEXT);
+        e.setTextSize(15);
+        e.setSingleLine(true);
+        e.setBackground(rounded(SURFACE2, 12));
+        e.setPadding(dp(14), 0, dp(14), 0);
+        return e;
+    }
+
+    private interface TextIn { void onText(String s); }
+
+    private TextWatcher watcher(final TextIn in) {
+        return new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void afterTextChanged(Editable e) { in.onText(e.toString().trim()); }
+        };
+    }
+
+    /** Two-line list adapter (main + sub) for the content panels. */
+    private class TwoLineAdapter extends BaseAdapter {
+        private List<String[]> rows = new ArrayList<>();
+        void setRows(List<String[]> r) { rows = r; notifyDataSetChanged(); }
+        @Override public int getCount() { return rows.size(); }
+        @Override public Object getItem(int pos) { return rows.get(pos); }
+        @Override public long getItemId(int pos) { return pos; }
+        @Override public View getView(int pos, View convert, ViewGroup parent) {
+            LinearLayout row;
+            TextView main, sub;
+            if (convert == null) {
+                row = new LinearLayout(MainActivity.this);
+                row.setOrientation(LinearLayout.VERTICAL);
+                row.setPadding(dp(16), dp(11), dp(16), dp(11));
+                main = tv("", 16, TEXT, true);
+                sub = tv("", 13, MUTED, false);
+                sub.setPadding(0, dp(2), 0, 0);
+                row.addView(main);
+                row.addView(sub);
+                row.setTag(new TextView[]{main, sub});
+            } else {
+                row = (LinearLayout) convert;
+                TextView[] h = (TextView[]) row.getTag();
+                main = h[0]; sub = h[1];
+            }
+            main.setText(rows.get(pos)[0]);
+            sub.setText(rows.get(pos)[1]);
+            return row;
+        }
+    }
+
+    /** Full-screen panel in the Settings style; the Android back button
+     *  dismisses it and returns to what is underneath. Returns the vertical
+     *  body under the header for the caller to fill. */
+    private LinearLayout panelBody(String title, Dialog[] out) {
+        final Dialog d = new Dialog(this);
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackgroundColor(BG);
+        box.setPadding(dp(18), dp(14), dp(18), dp(16));
+        LinearLayout headRow = new LinearLayout(this);
+        headRow.setOrientation(LinearLayout.HORIZONTAL);
+        headRow.setGravity(Gravity.CENTER_VERTICAL);
+        headRow.addView(tv(title, 19, TEXT, true), new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView close = tv("✕", 18, MUTED, true);
+        close.setGravity(Gravity.CENTER);
+        close.setPadding(dp(10), dp(6), dp(10), dp(6));
+        close.setOnClickListener(v -> d.dismiss());
+        headRow.addView(close);
+        box.addView(headRow);
+        LinearLayout body = new LinearLayout(this);
+        body.setOrientation(LinearLayout.VERTICAL);
+        box.addView(body, new LinearLayout.LayoutParams(-1, 0, 1f));
+        d.setContentView(box);
+        if (d.getWindow() != null) {
+            d.getWindow().setBackgroundDrawable(new ColorDrawable(BG));
+            d.getWindow().setLayout(-1, -1);
+        }
+        out[0] = d;
+        d.show();
+        return body;
+    }
+
+    /** Scrollable detail column inside a full-screen panel. */
+    private LinearLayout detailColumn(String title, Dialog[] out) {
+        LinearLayout body = panelBody(title, out);
+        ScrollView sv = new ScrollView(this);
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setPadding(dp(2), dp(2), dp(2), dp(10));
+        sv.addView(col);
+        body.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
+        return col;
+    }
+
+    /** One example row: English text + Bangla under it + a speak button. */
+    private LinearLayout exampleRow(final String en, String bn) {
+        LinearLayout er = new LinearLayout(this);
+        er.setOrientation(LinearLayout.HORIZONTAL);
+        er.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        texts.addView(tv(en, 14.5f, TEXT, false));
+        if (bn != null && !bn.isEmpty()) {
+            TextView b = tv(bn, 13, MUTED, false);
+            b.setPadding(0, dp(1), 0, 0);
+            texts.addView(b);
+        }
+        er.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
+        er.addView(speakBtn(en), new LinearLayout.LayoutParams(dp(48), dp(40)));
+        er.setPadding(0, dp(5), 0, dp(5));
+        return er;
+    }
+
+    // ---- Grammar
+    private void showGrammarList() {
+        Dialog[] holder = new Dialog[1];
+        LinearLayout body = panelBody("📘 Grammar", holder);
+        final TwoLineAdapter ad = new TwoLineAdapter();
+        List<String[]> rows = new ArrayList<>();
+        for (Content.GrammarTopic t : Content.grammar) {
+            rows.add(new String[]{t.titleEn, t.titleBn});
+        }
+        ad.setRows(rows);
+        ListView list = new ListView(this);
+        list.setDivider(null);
+        list.setCacheColorHint(android.graphics.Color.TRANSPARENT);
+        list.setAdapter(ad);
+        list.setOnItemClickListener((p, v, pos, id) -> showGrammarTopic(Content.grammar.get(pos)));
+        body.addView(list, new LinearLayout.LayoutParams(-1, -1));
+    }
+
+    private void showGrammarTopic(final Content.GrammarTopic t) {
+        Dialog[] holder = new Dialog[1];
+        LinearLayout col = detailColumn(t.titleEn, holder);
+        col.addView(tv(t.titleBn, 15, ACCENT, true));
+        TextView intro = tv(t.introBn, 14.5f, BODY, false);
+        intro.setLineSpacing(0, 1.3f);
+        intro.setPadding(0, dp(8), 0, 0);
+        col.addView(intro);
+        col.addView(sectionTitle("নিয়ম — RULES"));
+        for (String r : t.rules) {
+            TextView rv = tv("•  " + r, 14, BODY, false);
+            rv.setLineSpacing(0, 1.25f);
+            rv.setPadding(0, dp(3), 0, dp(3));
+            col.addView(rv);
+        }
+        col.addView(sectionTitle("উদাহরণ — EXAMPLES"));
+        for (String[] e : t.examples) col.addView(exampleRow(e[0], e[1]));
+    }
+
+    // ---- Idioms
+    private void showIdiomPanel() {
+        Dialog[] holder = new Dialog[1];
+        LinearLayout body = panelBody("💬 Idioms", holder);
+        EditText search = searchField("Search idioms or বাংলা অর্থ…");
+        body.addView(search, lp(-1, dp(46), 0, 2, 0, 8));
+        final List<Content.Idiom> view = new ArrayList<>(Content.idioms);
+        final TwoLineAdapter ad = new TwoLineAdapter();
+        final Runnable fill = () -> {
+            List<String[]> rows = new ArrayList<>();
+            for (Content.Idiom d : view) rows.add(new String[]{d.idiom, d.meaningBn});
+            ad.setRows(rows);
+        };
+        fill.run();
+        ListView list = new ListView(this);
+        list.setDivider(null);
+        list.setCacheColorHint(android.graphics.Color.TRANSPARENT);
+        list.setAdapter(ad);
+        list.setOnItemClickListener((p, v, pos, id) -> showIdiomDetail(view.get(pos)));
+        body.addView(list, new LinearLayout.LayoutParams(-1, 0, 1f));
+        search.addTextChangedListener(watcher(q -> {
+            view.clear();
+            String s = q.toLowerCase();
+            for (Content.Idiom d : Content.idioms) {
+                if (d.idiom.toLowerCase().contains(s) || d.meaningBn.contains(q)) view.add(d);
+            }
+            fill.run();
+        }));
+    }
+
+    private void showIdiomDetail(final Content.Idiom d) {
+        Dialog[] holder = new Dialog[1];
+        LinearLayout col = detailColumn(d.idiom, holder);
+        col.addView(sectionTitle("অর্থ — MEANING"));
+        col.addView(tv(d.meaningBn, 17, ACCENT, true));
+        col.addView(sectionTitle("কখন ব্যবহার হয় — WHEN TO USE"));
+        TextView ex = tv(d.explanationBn, 14.5f, BODY, false);
+        ex.setLineSpacing(0, 1.3f);
+        col.addView(ex);
+        col.addView(sectionTitle("উদাহরণ — EXAMPLE"));
+        col.addView(exampleRow(d.example, d.exampleBn));
+    }
+
+    // ---- Phrasal verbs
+    private void showPhrasalPanel() {
+        Dialog[] holder = new Dialog[1];
+        LinearLayout body = panelBody("🔗 Phrasal Verbs", holder);
+        EditText search = searchField("Search phrasal verbs or বাংলা অর্থ…");
+        body.addView(search, lp(-1, dp(46), 0, 2, 0, 8));
+        final List<Content.Phrasal> view = new ArrayList<>(Content.phrasals);
+        final TwoLineAdapter ad = new TwoLineAdapter();
+        final Runnable fill = () -> {
+            List<String[]> rows = new ArrayList<>();
+            for (Content.Phrasal p : view) rows.add(new String[]{p.verb, p.meaningBn});
+            ad.setRows(rows);
+        };
+        fill.run();
+        ListView list = new ListView(this);
+        list.setDivider(null);
+        list.setCacheColorHint(android.graphics.Color.TRANSPARENT);
+        list.setAdapter(ad);
+        list.setOnItemClickListener((p, v, pos, id) -> showPhrasalDetail(view.get(pos)));
+        body.addView(list, new LinearLayout.LayoutParams(-1, 0, 1f));
+        search.addTextChangedListener(watcher(q -> {
+            view.clear();
+            String s = q.toLowerCase();
+            for (Content.Phrasal p : Content.phrasals) {
+                if (p.verb.toLowerCase().contains(s) || p.meaningBn.contains(q)) view.add(p);
+            }
+            fill.run();
+        }));
+    }
+
+    private void showPhrasalDetail(final Content.Phrasal d) {
+        Dialog[] holder = new Dialog[1];
+        LinearLayout col = detailColumn(d.verb, holder);
+        col.addView(sectionTitle("অর্থ — MEANING"));
+        for (String sense : d.meaningBn.split("; ")) {
+            TextView sv = tv("•  " + sense.trim(), 15.5f, ACCENT, true);
+            sv.setPadding(0, dp(2), 0, dp(2));
+            col.addView(sv);
+        }
+        col.addView(sectionTitle("উদাহরণ — EXAMPLE"));
+        col.addView(exampleRow(d.example, d.exampleBn));
+    }
+
+    // ---- Speaking practice
+    private void showSpeakingPanel() {
+        Dialog[] holder = new Dialog[1];
+        LinearLayout body = panelBody("🗣️ Speaking Practice", holder);
+        final TwoLineAdapter ad = new TwoLineAdapter();
+        List<String[]> rows = new ArrayList<>();
+        for (Content.Dialogue d : Content.dialogues) {
+            rows.add(new String[]{d.titleEn, d.titleBn + "  •  " + d.lines.size() + " lines"});
+        }
+        ad.setRows(rows);
+        ListView list = new ListView(this);
+        list.setDivider(null);
+        list.setCacheColorHint(android.graphics.Color.TRANSPARENT);
+        list.setAdapter(ad);
+        list.setOnItemClickListener((p, v, pos, id) -> showDialogue(Content.dialogues.get(pos)));
+        body.addView(list, new LinearLayout.LayoutParams(-1, -1));
+    }
+
+    private void showDialogue(final Content.Dialogue d) {
+        Dialog[] holder = new Dialog[1];
+        LinearLayout body = panelBody(d.titleEn, holder);
+        TextView sub = tv(d.titleBn, 13.5f, MUTED, false);
+        body.addView(sub, lp(-1, -2, 0, 0, 0, 6));
+        final Button playAll = pillButton("▶  Play all", ACCENT, ON_ACCENT);
+        playAll.setOnClickListener(v -> {
+            List<String> lines = new ArrayList<>();
+            for (Content.Line l : d.lines) lines.add(l.en);
+            speakAll(lines, playAll);
+        });
+        body.addView(playAll, lp(-1, dp(46), 0, 0, 0, 6));
+        ScrollView sv = new ScrollView(this);
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        for (final Content.Line l : d.lines) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout texts = new LinearLayout(this);
+            texts.setOrientation(LinearLayout.VERTICAL);
+            texts.addView(tv(l.who, 11.5f, GOLD, true));
+            TextView en = tv(l.en, 15, TEXT, false);
+            en.setPadding(0, dp(1), 0, 0);
+            texts.addView(en);
+            TextView bn = tv(l.bn, 13, MUTED, false);
+            bn.setPadding(0, dp(1), 0, 0);
+            texts.addView(bn);
+            row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
+            row.addView(speakBtn(l.en), new LinearLayout.LayoutParams(dp(48), dp(40)));
+            row.setPadding(0, dp(7), 0, dp(7));
+            col.addView(row);
+        }
+        sv.addView(col);
+        body.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
     }
 
     // ------------------------------------------------------------- Library
@@ -2139,6 +2543,20 @@ public class MainActivity extends Activity {
     }
 
     // -------------------------------------------------------------- Settings
+    private String aboutText() {
+        String s = "English Vocabulary\nVersion " + APP_VERSION
+            + " (build 6)\nWords: " + data.words.size() + " in the library + "
+            + customWords.size() + " in your notebook\nPackage: io.github.dipu69_star.twa"
+            + "\nWorks fully offline. No ads, no tracking.";
+        if (Content.loaded) {
+            s += "\nLearn more — Grammar topics: " + Content.grammar.size()
+                + " • Idioms: " + Content.idioms.size()
+                + " • Phrasal verbs: " + Content.phrasals.size()
+                + " • Dialogues: " + Content.dialogues.size();
+        }
+        return s;
+    }
+
     private void showSettings() {
         final Dialog d = new Dialog(this);
         d.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -2263,12 +2681,10 @@ public class MainActivity extends Activity {
         form.addView(clearB, settingsBtnLp());
 
         form.addView(sectionTitle("ABOUT"));
-        TextView about = tv("English Vocabulary\nVersion " + APP_VERSION
-            + " (build 5)\nWords: " + data.words.size() + " in the library + "
-            + customWords.size() + " in your notebook\nPackage: io.github.dipu69_star.twa"
-            + "\nWorks fully offline. No ads, no tracking.", 13.5f, MUTED, false);
-        about.setLineSpacing(0, 1.25f);
-        form.addView(about);
+        aboutView = tv(aboutText(), 13.5f, MUTED, false);
+        aboutView.setLineSpacing(0, 1.25f);
+        form.addView(aboutView);
+        ensureContent(() -> { if (aboutView != null) aboutView.setText(aboutText()); });
 
         ScrollView sv = new ScrollView(this);
         sv.addView(form);
@@ -2279,6 +2695,7 @@ public class MainActivity extends Activity {
             d.getWindow().setBackgroundDrawable(new ColorDrawable(BG));
             d.getWindow().setLayout(-1, -1);
         }
+        d.setOnDismissListener(x -> aboutView = null);
         d.show();
     }
 

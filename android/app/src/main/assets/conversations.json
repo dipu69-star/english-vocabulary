@@ -1,0 +1,298 @@
+[
+{
+  "titleEn": "Meeting a New Friend",
+  "titleBn": "নতুন বন্ধুর সঙ্গে পরিচিত হওয়া",
+  "lines": [
+    {"who": "Rahim", "en": "Hello! I am Rahim. What is your name?", "bn": "হ্যালো! আমি রহিম। তোমার নাম কী?"},
+    {"who": "Karim", "en": "Hi, Rahim. I am Karim. Nice to meet you.", "bn": "হাই রহিম। আমি করিম। তোমার সঙ্গে পরিচিত হয়ে ভালো লাগল।"},
+    {"who": "Rahim", "en": "Nice to meet you too. Where are you from?", "bn": "তোমার সঙ্গেও পরিচিত হয়ে ভালো লাগল। তুমি কোথা থেকে এসেছ?"},
+    {"who": "Karim", "en": "I am from Sylhet. And you?", "bn": "আমি সিলেট থেকে এসেছি। আর তুমি?"},
+    {"who": "Rahim", "en": "I live here in Dhaka. What do you do?", "bn": "আমি এখানে ঢাকায় থাকি। তুমি কী করো?"},
+    {"who": "Karim", "en": "I am a student at Dhaka University.", "bn": "আমি ঢাকা বিশ্ববিদ্যালয়ের ছাত্র।"},
+    {"who": "Rahim", "en": "That is great! I hope we will meet again.", "bn": "দারুণ! আশা করি আবার দেখা হবে।"},
+    {"who": "Karim", "en": "Sure! See you soon. Goodbye.", "bn": "অবশ্যই! শীঘ্রই দেখা হবে। বিদায়।"}
+  ]
+},
+{
+  "titleEn": "At a Clothes Shop",
+  "titleBn": "কাপড়ের দোকানে",
+  "lines": [
+    {"who": "Customer", "en": "Excuse me, do you have this shirt in blue?", "bn": "মাফ করবেন, এই শার্টটি কি নীল রঙের আছে?"},
+    {"who": "Shopkeeper", "en": "Yes, we do. What size do you need?", "bn": "হ্যাঁ, আছে। আপনার কোন সাইজ লাগবে?"},
+    {"who": "Customer", "en": "Medium, please. Can I try it on?", "bn": "মিডিয়াম, প্লিজ। আমি কি এটা পরে দেখতে পারি?"},
+    {"who": "Shopkeeper", "en": "Of course. The trial room is over there.", "bn": "অবশ্যই। ট্রায়াল রুম ওইদিকে।"},
+    {"who": "Customer", "en": "It fits well. How much is it?", "bn": "এটা ঠিকমতো হয়েছে। দাম কত?"},
+    {"who": "Shopkeeper", "en": "It is 850 taka, sir.", "bn": "এটা ৮৫০ টাকা, স্যার।"},
+    {"who": "Customer", "en": "That is a bit high. Can you reduce the price?", "bn": "একটু বেশি। দামটা কি কমানো যায়?"},
+    {"who": "Shopkeeper", "en": "I can give it for 750 taka, final price.", "bn": "আমি ৭৫০ টাকায় দিতে পারি, এটাই শেষ দাম।"},
+    {"who": "Customer", "en": "All right, I will take it. Please pack it.", "bn": "ঠিক আছে, আমি নেব। প্যাক করে দিন।"}
+  ]
+},
+{
+  "titleEn": "At a Restaurant",
+  "titleBn": "রেস্তোরাঁয় খাবার অর্ডার করা",
+  "lines": [
+    {"who": "Waiter", "en": "Good evening, sir. Welcome to our restaurant.", "bn": "শুভ সন্ধ্যা, স্যার। আমাদের রেস্তোরাঁয় স্বাগতম।"},
+    {"who": "Customer", "en": "Good evening. A table for two, please.", "bn": "শুভ সন্ধ্যা। দুজনের জন্য একটি টেবিল, প্লিজ।"},
+    {"who": "Waiter", "en": "Please sit here. Here is the menu.", "bn": "এখানে বসুন। এই নিন মেনু।"},
+    {"who": "Customer", "en": "Thank you. What is today's special?", "bn": "ধন্যবাদ। আজকের স্পেশাল কী?"},
+    {"who": "Waiter", "en": "Today we have chicken biriyani and beef curry.", "bn": "আজ আমাদের চিকেন বিরিয়ানি ও গরুর মাংসের তরকারি আছে।"},
+    {"who": "Customer", "en": "I will have the chicken biriyani and a glass of water.", "bn": "আমি চিকেন বিরিয়ানি ও এক গ্লাস পানি নেব।"},
+    {"who": "Waiter", "en": "Anything else, sir?", "bn": "আর কিছু, স্যার?"},
+    {"who": "Customer", "en": "No, that is all for now. Please make it less spicy.", "bn": "না, আপাতত এটাই। ঝাল একটু কম দেবেন।"},
+    {"who": "Waiter", "en": "Certainly, sir. Your food will be ready in fifteen minutes.", "bn": "অবশ্যই, স্যার। পনেরো মিনিটে আপনার খাবার তৈরি হয়ে যাবে।"}
+  ]
+},
+{
+  "titleEn": "At the Doctor's",
+  "titleBn": "ডাক্তারের কাছে",
+  "lines": [
+    {"who": "Doctor", "en": "Good morning. What is your problem?", "bn": "সুপ্রভাত। আপনার সমস্যা কী?"},
+    {"who": "Patient", "en": "Doctor, I have had a fever since yesterday.", "bn": "ডাক্তার, গতকাল থেকে আমার জ্বর।"},
+    {"who": "Doctor", "en": "Do you have a headache or a cough?", "bn": "আপনার কি মাথাব্যথা বা কাশি আছে?"},
+    {"who": "Patient", "en": "Yes, I have a headache and a sore throat.", "bn": "হ্যাঁ, আমার মাথাব্যথা ও গলাব্যথা আছে।"},
+    {"who": "Doctor", "en": "Let me check your temperature. It is 101 degrees.", "bn": "আপনার তাপমাত্রা দেখি। ১০১ ডিগ্রি।"},
+    {"who": "Patient", "en": "Is it serious, doctor?", "bn": "এটা কি গুরুতর, ডাক্তার?"},
+    {"who": "Doctor", "en": "No, it is a viral fever. Take this medicine twice a day.", "bn": "না, এটা ভাইরাল জ্বর। এই ওষুধ দিনে দুইবার খাবেন।"},
+    {"who": "Doctor", "en": "Drink plenty of water and take full rest.", "bn": "প্রচুর পানি পান করুন এবং পুরোপুরি বিশ্রাম নিন।"},
+    {"who": "Patient", "en": "Thank you, doctor. How much is your fee?", "bn": "ধন্যবাদ, ডাক্তার। আপনার ফি কত?"},
+    {"who": "Doctor", "en": "Five hundred taka. Get well soon.", "bn": "পাঁচশো টাকা। তাড়াতাড়ি সুস্থ হয়ে উঠুন।"}
+  ]
+},
+{
+  "titleEn": "Asking for Directions",
+  "titleBn": "রাস্তা জিজ্ঞাসা করা",
+  "lines": [
+    {"who": "Traveller", "en": "Excuse me, can you help me, please?", "bn": "মাফ করবেন, আপনি কি আমাকে সাহায্য করতে পারেন?"},
+    {"who": "Local Man", "en": "Yes, of course. What do you need?", "bn": "হ্যাঁ, অবশ্যই। আপনার কী দরকার?"},
+    {"who": "Traveller", "en": "How can I go to the railway station from here?", "bn": "এখান থেকে রেলওয়ে স্টেশনে কীভাবে যাব?"},
+    {"who": "Local Man", "en": "Go straight and turn left at the traffic light.", "bn": "সোজা যান এবং ট্রাফিক লাইটের কাছে বাঁয়ে ঘুরুন।"},
+    {"who": "Traveller", "en": "Is it far from here?", "bn": "এটা কি এখান থেকে দূরে?"},
+    {"who": "Local Man", "en": "No, it is about ten minutes on foot.", "bn": "না, পায়ে হেঁটে প্রায় দশ মিনিট।"},
+    {"who": "Traveller", "en": "Can I take a rickshaw?", "bn": "আমি কি রিকশা নিতে পারি?"},
+    {"who": "Local Man", "en": "Yes, a rickshaw will cost about fifty taka.", "bn": "হ্যাঁ, রিকশায় প্রায় পঞ্চাশ টাকা লাগবে।"},
+    {"who": "Traveller", "en": "Thank you very much for your help.", "bn": "আপনার সাহায্যের জন্য অনেক ধন্যবাদ।"},
+    {"who": "Local Man", "en": "You are most welcome.", "bn": "আপনাকে স্বাগতম।"}
+  ]
+},
+{
+  "titleEn": "Talking on the Phone",
+  "titleBn": "ফোনে কথা বলা",
+  "lines": [
+    {"who": "Tanvir", "en": "Hello, is that Fahim?", "bn": "হ্যালো, ফাহিম বলছ?"},
+    {"who": "Fahim", "en": "Yes, speaking. Who is calling, please?", "bn": "হ্যাঁ, বলছি। কে বলছেন?"},
+    {"who": "Tanvir", "en": "It is Tanvir, your classmate.", "bn": "আমি তানভীর, তোমার সহপাঠী।"},
+    {"who": "Fahim", "en": "Oh, Tanvir! How are you?", "bn": "ওহ, তানভীর! কেমন আছ?"},
+    {"who": "Tanvir", "en": "I am fine. Are you busy tomorrow morning?", "bn": "আমি ভালো আছি। আগামীকাল সকালে তুমি কি ব্যস্ত?"},
+    {"who": "Fahim", "en": "No, I am free. Why?", "bn": "না, আমি ফ্রি আছি। কেন?"},
+    {"who": "Tanvir", "en": "Let us practise English together at the library.", "bn": "চলো লাইব্রেরিতে একসঙ্গে ইংরেজি অনুশীলন করি।"},
+    {"who": "Fahim", "en": "Good idea! I will meet you at 10 o'clock.", "bn": "ভালো আইডিয়া! ১০টায় দেখা হবে।"},
+    {"who": "Tanvir", "en": "Great. See you then. Bye.", "bn": "দারুণ। তাহলে দেখা হচ্ছে। বিদায়।"}
+  ]
+},
+{
+  "titleEn": "Talking with a Teacher",
+  "titleBn": "শিক্ষকের সঙ্গে কথা বলা",
+  "lines": [
+    {"who": "Student", "en": "Good morning, sir. May I come in?", "bn": "সুপ্রভাত, স্যার। আমি কি ভেতরে আসতে পারি?"},
+    {"who": "Teacher", "en": "Good morning. Yes, come in. What do you want?", "bn": "সুপ্রভাত। হ্যাঁ, এসো। তুমি কী চাও?"},
+    {"who": "Student", "en": "Sir, I could not understand today's lesson.", "bn": "স্যার, আজকের পাঠটা আমি বুঝতে পারিনি।"},
+    {"who": "Teacher", "en": "Which part is difficult for you?", "bn": "কোন অংশটা তোমার কাছে কঠিন লাগছে?"},
+    {"who": "Student", "en": "The rules of the passive voice, sir.", "bn": "প্যাসিভ ভয়েসের নিয়মগুলো, স্যার।"},
+    {"who": "Teacher", "en": "Do not worry. I will explain it again after class.", "bn": "চিন্তা করো না। ক্লাসের পর আমি আবার বুঝিয়ে দেব।"},
+    {"who": "Student", "en": "Thank you very much, sir.", "bn": "আপনাকে অনেক ধন্যবাদ, স্যার।"},
+    {"who": "Teacher", "en": "You are welcome. Keep practising at home.", "bn": "স্বাগতম। বাড়িতে অনুশীলন চালিয়ে যেয়ো।"}
+  ]
+},
+{
+  "titleEn": "A Job Interview",
+  "titleBn": "চাকরির ইন্টারভিউ",
+  "lines": [
+    {"who": "Interviewer", "en": "Good morning. Please take your seat.", "bn": "সুপ্রভাত। অনুগ্রহ করে আসন গ্রহণ করুন।"},
+    {"who": "Candidate", "en": "Good morning, sir. Thank you.", "bn": "সুপ্রভাত, স্যার। ধন্যবাদ।"},
+    {"who": "Interviewer", "en": "Tell me something about yourself.", "bn": "আপনার সম্পর্কে কিছু বলুন।"},
+    {"who": "Candidate", "en": "I am Hasan. I completed my graduation from Rajshahi University.", "bn": "আমি হাসান। রাজশাহী বিশ্ববিদ্যালয় থেকে স্নাতক শেষ করেছি।"},
+    {"who": "Interviewer", "en": "Why do you want this job?", "bn": "আপনি এই চাকরিটি কেন চান?"},
+    {"who": "Candidate", "en": "I like this company, and the job matches my skills.", "bn": "আমি এই কোম্পানিটি পছন্দ করি, এবং চাকরিটি আমার দক্ষতার সঙ্গে মিলে যায়।"},
+    {"who": "Interviewer", "en": "What is your strength?", "bn": "আপনার শক্তির জায়গা কী?"},
+    {"who": "Candidate", "en": "I am hardworking and I can speak English well.", "bn": "আমি পরিশ্রমী এবং ভালো ইংরেজি বলতে পারি।"},
+    {"who": "Interviewer", "en": "Thank you. We will inform you within a week.", "bn": "ধন্যবাদ। এক সপ্তাহের মধ্যে আমরা আপনাকে জানাব।"},
+    {"who": "Candidate", "en": "Thank you for your time, sir. Goodbye.", "bn": "আপনার সময়ের জন্য ধন্যবাদ, স্যার। বিদায়।"}
+  ]
+},
+{
+  "titleEn": "At the Bank",
+  "titleBn": "ব্যাংকে",
+  "lines": [
+    {"who": "Customer", "en": "Good morning. I want to open a savings account.", "bn": "সুপ্রভাত। আমি একটি সঞ্চয়ী অ্যাকাউন্ট খুলতে চাই।"},
+    {"who": "Officer", "en": "Good morning, sir. Please fill in this form.", "bn": "সুপ্রভাত, স্যার। অনুগ্রহ করে এই ফরমটি পূরণ করুন।"},
+    {"who": "Customer", "en": "What documents do I need?", "bn": "আমার কী কী কাগজপত্র লাগবে?"},
+    {"who": "Officer", "en": "Your national ID card, two photos and a nominee's photo.", "bn": "আপনার জাতীয় পরিচয়পত্র, দুই কপি ছবি ও একজন নমিনির ছবি।"},
+    {"who": "Customer", "en": "How much money do I need to deposit first?", "bn": "প্রথমে কত টাকা জমা দিতে হবে?"},
+    {"who": "Officer", "en": "A minimum of one thousand taka, sir.", "bn": "সর্বনিম্ন এক হাজার টাকা, স্যার।"},
+    {"who": "Customer", "en": "Here are my documents and the money.", "bn": "এই নিন আমার কাগজপত্র ও টাকা।"},
+    {"who": "Officer", "en": "Thank you. Your account will be ready in ten minutes.", "bn": "ধন্যবাদ। দশ মিনিটে আপনার অ্যাকাউন্ট তৈরি হয়ে যাবে।"}
+  ]
+},
+{
+  "titleEn": "Buying a Train Ticket",
+  "titleBn": "ট্রেনের টিকিট কেনা",
+  "lines": [
+    {"who": "Passenger", "en": "Excuse me, I want a ticket to Chattogram.", "bn": "মাফ করবেন, আমি চট্টগ্রামের একটি টিকিট চাই।"},
+    {"who": "Clerk", "en": "For which date, sir?", "bn": "কোন তারিখের জন্য, স্যার?"},
+    {"who": "Passenger", "en": "For Friday morning, please.", "bn": "শুক্রবার সকালের জন্য, প্লিজ।"},
+    {"who": "Clerk", "en": "The morning train leaves at 7:30. Is that okay?", "bn": "সকালের ট্রেন ৭:৩০-এ ছাড়ে। এটা ঠিক আছে?"},
+    {"who": "Passenger", "en": "Yes. Is any seat available in the AC coach?", "bn": "হ্যাঁ। এসি কোচে কোনো আসন আছে কি?"},
+    {"who": "Clerk", "en": "Yes, seat number 24 is available.", "bn": "হ্যাঁ, ২৪ নম্বর আসন খালি আছে।"},
+    {"who": "Passenger", "en": "How much is the fare?", "bn": "ভাড়া কত?"},
+    {"who": "Clerk", "en": "Eight hundred taka, sir. Here is your ticket.", "bn": "আটশো টাকা, স্যার। এই নিন আপনার টিকিট।"},
+    {"who": "Passenger", "en": "Thank you very much.", "bn": "আপনাকে অনেক ধন্যবাদ।"}
+  ]
+},
+{
+  "titleEn": "Talking about the Weather",
+  "titleBn": "আবহাওয়া নিয়ে কথা বলা",
+  "lines": [
+    {"who": "Arif", "en": "What a hot day it is today!", "bn": "আজ কী গরম দিন!"},
+    {"who": "Sumon", "en": "Yes, it is 38 degrees. Summer is at its peak.", "bn": "হ্যাঁ, ৩৮ ডিগ্রি। গ্রীষ্ম এখন তুঙ্গে।"},
+    {"who": "Arif", "en": "Do you think it will rain tonight?", "bn": "তুমি কি মনে করো আজ রাতে বৃষ্টি হবে?"},
+    {"who": "Sumon", "en": "The sky is cloudy, so it may rain.", "bn": "আকাশ মেঘলা, তাই বৃষ্টি হতে পারে।"},
+    {"who": "Arif", "en": "I love the rainy season. Everything looks fresh.", "bn": "আমি বর্ষাকাল ভালোবাসি। সবকিছু সতেজ দেখায়।"},
+    {"who": "Sumon", "en": "Me too, but too much rain causes floods.", "bn": "আমিও, কিন্তু অতিরিক্ত বৃষ্টিতে বন্যা হয়।"},
+    {"who": "Arif", "en": "That is true. Which season do you like most?", "bn": "তা সত্যি। তোমার কোন ঋতু সবচেয়ে প্রিয়?"},
+    {"who": "Sumon", "en": "I like winter most. The weather stays cool and dry.", "bn": "আমার শীতকাল সবচেয়ে প্রিয়। আবহাওয়া ঠান্ডা ও শুকনো থাকে।"},
+    {"who": "Arif", "en": "Same here. Let us hope for some rain tonight.", "bn": "আমারও তাই। আশা করি আজ রাতে কিছু বৃষ্টি হবে।"}
+  ]
+},
+{
+  "titleEn": "Making Plans with a Friend",
+  "titleBn": "বন্ধুর সঙ্গে পরিকল্পনা করা",
+  "lines": [
+    {"who": "Nabil", "en": "Hi Rafi! Are you free this weekend?", "bn": "হাই রাফি! এই সপ্তাহান্তে তুমি কি ফ্রি আছ?"},
+    {"who": "Rafi", "en": "Yes, I have no plans. Why?", "bn": "হ্যাঁ, আমার কোনো পরিকল্পনা নেই। কেন?"},
+    {"who": "Nabil", "en": "Let us go to the book fair on Saturday.", "bn": "চলো শনিবার বইমেলায় যাই।"},
+    {"who": "Rafi", "en": "That sounds great! What time shall we go?", "bn": "শুনতে দারুণ লাগছে! কটায় যাব?"},
+    {"who": "Nabil", "en": "Let us start at 3 in the afternoon.", "bn": "চলো বিকেল ৩টায় রওনা হই।"},
+    {"who": "Rafi", "en": "Okay. Where shall we meet?", "bn": "ঠিক আছে। আমরা কোথায় মিলিত হব?"},
+    {"who": "Nabil", "en": "In front of the university gate. Do not be late.", "bn": "বিশ্ববিদ্যালয়ের গেটের সামনে। দেরি করো না।"},
+    {"who": "Rafi", "en": "Do not worry. I will be there on time.", "bn": "চিন্তা করো না। আমি সময়মতো পৌঁছে যাব।"},
+    {"who": "Nabil", "en": "Great! I am really looking forward to it.", "bn": "দারুণ! আমি সত্যিই আগ্রহ নিয়ে অপেক্ষা করছি।"}
+  ]
+},
+{
+  "titleEn": "At a Hotel",
+  "titleBn": "হোটেলে",
+  "lines": [
+    {"who": "Guest", "en": "Good evening. I have a booking for tonight.", "bn": "শুভ সন্ধ্যা। আজ রাতের জন্য আমার একটি বুকিং আছে।"},
+    {"who": "Receptionist", "en": "Good evening, sir. Your name, please?", "bn": "শুভ সন্ধ্যা, স্যার। আপনার নামটি বলুন?"},
+    {"who": "Guest", "en": "My name is Mahmud Hasan. Here is my ID card.", "bn": "আমার নাম মাহমুদ হাসান। এই নিন আমার পরিচয়পত্র।"},
+    {"who": "Receptionist", "en": "Thank you. Your room number is 305, on the third floor.", "bn": "ধন্যবাদ। আপনার রুম নম্বর ৩০৫, তৃতীয় তলায়।"},
+    {"who": "Guest", "en": "Is breakfast included in the price?", "bn": "নাশতা কি দামের মধ্যে অন্তর্ভুক্ত?"},
+    {"who": "Receptionist", "en": "Yes, sir. Breakfast is served from 7 to 10.", "bn": "হ্যাঁ, স্যার। নাশতা সকাল ৭টা থেকে ১০টা পর্যন্ত পরিবেশন করা হয়।"},
+    {"who": "Guest", "en": "Could I get an extra towel, please?", "bn": "আমি কি একটি অতিরিক্ত তোয়ালে পেতে পারি?"},
+    {"who": "Receptionist", "en": "Of course. I will send it to your room now.", "bn": "অবশ্যই। আমি এখনই আপনার রুমে পাঠিয়ে দিচ্ছি।"},
+    {"who": "Guest", "en": "Thank you for your service.", "bn": "আপনাদের সেবার জন্য ধন্যবাদ।"}
+  ]
+},
+{
+  "titleEn": "At School",
+  "titleBn": "স্কুলে দুই ছাত্রের কথা",
+  "lines": [
+    {"who": "Sakib", "en": "Did you finish the English homework?", "bn": "তুমি কি ইংরেজি বাড়ির কাজ শেষ করেছ?"},
+    {"who": "Tamim", "en": "Yes, I finished it last night. What about you?", "bn": "হ্যাঁ, গত রাতে শেষ করেছি। তোমার কী খবর?"},
+    {"who": "Sakib", "en": "I could not finish the last question.", "bn": "আমি শেষ প্রশ্নটা শেষ করতে পারিনি।"},
+    {"who": "Tamim", "en": "It was about the past tense. I can help you.", "bn": "এটা past tense নিয়ে ছিল। আমি তোমাকে সাহায্য করতে পারি।"},
+    {"who": "Sakib", "en": "Really? That would be great. When?", "bn": "সত্যি? দারুণ হবে। কখন?"},
+    {"who": "Tamim", "en": "During the tiffin break, in the library.", "bn": "টিফিনের বিরতিতে, লাইব্রেরিতে।"},
+    {"who": "Sakib", "en": "Thank you so much. You are a true friend.", "bn": "তোমাকে অনেক ধন্যবাদ। তুমি সত্যিকারের বন্ধু।"},
+    {"who": "Tamim", "en": "The bell is ringing. Let us go to the classroom.", "bn": "ঘণ্টা বাজছে। চলো ক্লাসরুমে যাই।"}
+  ]
+},
+{
+  "titleEn": "Talking about Daily Routine",
+  "titleBn": "দৈনন্দিন রুটিন নিয়ে কথা",
+  "lines": [
+    {"who": "Farhana", "en": "What time do you usually get up?", "bn": "তুমি সাধারণত কটায় ঘুম থেকে ওঠো?"},
+    {"who": "Nusrat", "en": "I get up at 5:30 and say my morning prayers.", "bn": "আমি সাড়ে ৫টায় উঠি এবং ফজরের নামাজ পড়ি।"},
+    {"who": "Farhana", "en": "What do you do after breakfast?", "bn": "নাশতার পর তুমি কী করো?"},
+    {"who": "Nusrat", "en": "I go to college at 8 and return at 2.", "bn": "আমি ৮টায় কলেজে যাই এবং ২টায় ফিরি।"},
+    {"who": "Farhana", "en": "Do you study in the evening?", "bn": "তুমি কি সন্ধ্যায় পড়াশোনা করো?"},
+    {"who": "Nusrat", "en": "Yes, I study from 7 to 10 every evening.", "bn": "হ্যাঁ, প্রতিদিন সন্ধ্যা ৭টা থেকে ১০টা পর্যন্ত পড়ি।"},
+    {"who": "Farhana", "en": "When do you go to bed?", "bn": "তুমি কখন ঘুমাতে যাও?"},
+    {"who": "Nusrat", "en": "Usually at 11. A regular routine keeps me healthy.", "bn": "সাধারণত ১১টায়। নিয়মিত রুটিন আমাকে সুস্থ রাখে।"}
+  ]
+},
+{
+  "titleEn": "Visiting a Friend's Home",
+  "titleBn": "বন্ধুর বাড়িতে বেড়াতে যাওয়া",
+  "lines": [
+    {"who": "Guest", "en": "Hello, auntie! How are you?", "bn": "হ্যালো, আন্টি! কেমন আছেন?"},
+    {"who": "Auntie", "en": "I am fine, dear. Please come in and sit down.", "bn": "আমি ভালো আছি, বাবা। ভেতরে এসে বসো।"},
+    {"who": "Guest", "en": "Thank you. Is Imran at home?", "bn": "ধন্যবাদ। ইমরান কি বাড়িতে আছে?"},
+    {"who": "Auntie", "en": "Yes, he is in his room. I will call him.", "bn": "হ্যাঁ, সে তার ঘরে আছে। আমি ডাকছি।"},
+    {"who": "Imran", "en": "Hey! What a nice surprise! When did you come?", "bn": "আরে! কী সুন্দর সারপ্রাইজ! তুমি কখন এলে?"},
+    {"who": "Guest", "en": "Just now. I brought some sweets for you all.", "bn": "এইমাত্র। সবার জন্য কিছু মিষ্টি এনেছি।"},
+    {"who": "Imran", "en": "You did not have to! Please have some tea first.", "bn": "এসবের দরকার ছিল না! আগে একটু চা খাও।"},
+    {"who": "Guest", "en": "Thank you. Your home is really beautiful.", "bn": "ধন্যবাদ। তোমাদের বাড়িটা সত্যিই সুন্দর।"},
+    {"who": "Imran", "en": "Stay for lunch today. Mother is cooking biriyani.", "bn": "আজ দুপুরের খাবার খেয়ে যাও। মা বিরিয়ানি রাঁধছেন।"},
+    {"who": "Guest", "en": "That is very kind of you. I would love to.", "bn": "তুমি খুব উদার। আমার খুব ভালো লাগবে।"}
+  ]
+},
+{
+  "titleEn": "Asking for Help",
+  "titleBn": "সাহায্য চাওয়া",
+  "lines": [
+    {"who": "Student", "en": "Excuse me, could you help me with this sum?", "bn": "মাফ করবেন, এই অঙ্কটায় কি আমাকে সাহায্য করতে পারেন?"},
+    {"who": "Senior", "en": "Sure. Which part do you find difficult?", "bn": "অবশ্যই। কোন অংশটা কঠিন লাগছে?"},
+    {"who": "Student", "en": "I do not understand this step here.", "bn": "এখানের এই ধাপটা আমি বুঝতে পারছি না।"},
+    {"who": "Senior", "en": "Look, first you divide both sides by two.", "bn": "দেখো, প্রথমে দুই পাশকে দুই দিয়ে ভাগ করো।"},
+    {"who": "Student", "en": "Oh, now I see! It is so simple.", "bn": "ওহ, এখন বুঝলাম! এটা তো খুব সহজ।"},
+    {"who": "Senior", "en": "That is right. Now try the next one yourself.", "bn": "ঠিক ধরেছ। এখন পরেরটা নিজে চেষ্টা করো।"},
+    {"who": "Student", "en": "Thank you so much for your help.", "bn": "আপনার সাহায্যের জন্য অনেক ধন্যবাদ।"},
+    {"who": "Senior", "en": "Any time. Do not hesitate to ask again.", "bn": "যেকোনো সময়। আবার জিজ্ঞাসা করতে দ্বিধা করো না।"}
+  ]
+},
+{
+  "titleEn": "Talking about Family",
+  "titleBn": "পরিবার নিয়ে কথা বলা",
+  "lines": [
+    {"who": "Maria", "en": "How many members are there in your family?", "bn": "তোমার পরিবারে কতজন সদস্য?"},
+    {"who": "Sharmin", "en": "We are five: my parents, my elder sister, my younger brother and me.", "bn": "আমরা পাঁচজন: বাবা-মা, বড় বোন, ছোট ভাই ও আমি।"},
+    {"who": "Maria", "en": "What does your father do?", "bn": "তোমার বাবা কী করেন?"},
+    {"who": "Sharmin", "en": "He is a school teacher, and my mother is a nurse.", "bn": "তিনি স্কুল শিক্ষক, আর মা একজন নার্স।"},
+    {"who": "Maria", "en": "Do your grandparents live with you?", "bn": "তোমার দাদা-দাদি কি তোমাদের সঙ্গে থাকেন?"},
+    {"who": "Sharmin", "en": "Yes, we live in a joint family. It is full of love.", "bn": "হ্যাঁ, আমরা যৌথ পরিবারে থাকি। এটা ভালোবাসায় ভরা।"},
+    {"who": "Maria", "en": "That is wonderful. Family is our greatest support.", "bn": "দারুণ। পরিবারই আমাদের সবচেয়ে বড় সহায়।"},
+    {"who": "Sharmin", "en": "I agree completely.", "bn": "আমি পুরোপুরি একমত।"}
+  ]
+},
+{
+  "titleEn": "Talking about Future Plans",
+  "titleBn": "ভবিষ্যৎ পরিকল্পনা নিয়ে কথা",
+  "lines": [
+    {"who": "Roni", "en": "What do you want to be in the future?", "bn": "ভবিষ্যতে তুমি কী হতে চাও?"},
+    {"who": "Shanto", "en": "I want to be a doctor and serve the poor people of my village.", "bn": "আমি ডাক্তার হয়ে আমার গ্রামের গরিব মানুষের সেবা করতে চাই।"},
+    {"who": "Roni", "en": "That is a noble dream. What are you doing for it?", "bn": "এটা মহৎ স্বপ্ন। এর জন্য তুমি কী করছ?"},
+    {"who": "Shanto", "en": "I am studying science and working hard every day.", "bn": "আমি বিজ্ঞান নিয়ে পড়ছি এবং প্রতিদিন কঠোর পরিশ্রম করছি।"},
+    {"who": "Roni", "en": "I want to become an English teacher.", "bn": "আমি ইংরেজি শিক্ষক হতে চাই।"},
+    {"who": "Shanto", "en": "Great! Good English will open many doors for you.", "bn": "দারুণ! ভালো ইংরেজি তোমার জন্য অনেক দরজা খুলে দেবে।"},
+    {"who": "Roni", "en": "That is why I practise speaking every day.", "bn": "সেই জন্যই আমি প্রতিদিন বলার অনুশীলন করি।"},
+    {"who": "Shanto", "en": "Best of luck, my friend. May our dreams come true.", "bn": "শুভকামনা, বন্ধু। আমাদের স্বপ্ন যেন পূরণ হয়।"}
+  ]
+},
+{
+  "titleEn": "Shopping for Groceries",
+  "titleBn": "বাজারে নিত্যপণ্য কেনা",
+  "lines": [
+    {"who": "Customer", "en": "How much is this rice per kilo?", "bn": "এই চাল কেজিতে কত?"},
+    {"who": "Seller", "en": "Sixty taka per kilo, sir.", "bn": "কেজিতে ষাট টাকা, স্যার।"},
+    {"who": "Customer", "en": "Give me five kilos, please. Are the vegetables fresh?", "bn": "আমাকে পাঁচ কেজি দিন। সবজিগুলো কি তাজা?"},
+    {"who": "Seller", "en": "Yes, they came from the village this morning.", "bn": "হ্যাঁ, এগুলো আজ সকালে গ্রাম থেকে এসেছে।"},
+    {"who": "Customer", "en": "Then give me one kilo of potatoes and half a kilo of onions.", "bn": "তাহলে এক কেজি আলু ও আধা কেজি পেঁয়াজ দিন।"},
+    {"who": "Seller", "en": "Anything else, sir?", "bn": "আর কিছু, স্যার?"},
+    {"who": "Customer", "en": "No, that is all. What is the total?", "bn": "না, এটাই সব। মোট কত হলো?"},
+    {"who": "Seller", "en": "The total is 385 taka.", "bn": "মোট ৩৮৫ টাকা।"},
+    {"who": "Customer", "en": "Here is the money. Thank you.", "bn": "এই নিন টাকা। ধন্যবাদ।"}
+  ]
+}
+]
