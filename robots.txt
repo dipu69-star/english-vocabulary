@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dipu69-star.github.io/english-vocabulary/sitemap.xml
