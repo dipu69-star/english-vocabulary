@@ -1,38 +1,39 @@
-# English Vocabulary — ইংরেজি শব্দ শিখুন বাংলা অর্থ ও উচ্চারণসহ
+# English Vocabulary
 
-**A free English vocabulary app for Bangla speakers — 2,935 words with Bangla meanings, pronunciation, examples, flashcards and quizzes. No sign-up, works offline.**
+**2,935 English words with Bangla meanings — a full native Android learning app.**
 
-### 📲 Use the app online (no download needed)
-**[Open English Vocabulary](https://dipu69-star.github.io/english-vocabulary/)**
+Version 2.0 is a real native app (Android framework APIs only, ~400 KB), fast
+and smooth on normal phones, and it works completely offline. It is no longer
+a website.
 
-### ⬇️ Download the Android app (APK)
-**[Download EnglishVocabulary.apk](https://dipu69-star.github.io/english-vocabulary/assets/EnglishVocabulary.apk)**
-(also available in this repository as `EnglishVocabulary.apk`)
+## Download
+Get the latest APK from the
+[Releases page](https://github.com/dipu69-star/english-vocabulary/releases/latest).
+Open the downloaded `EnglishVocabulary.apk` to install. If an
+"App scan recommended" box appears, don't worry — it shows for every app
+installed outside the Play Store. Tap "Install without scanning", then Install.
 
-Tap the downloaded file and choose **Install**. The app opens full-screen, just like a Play Store app, and works offline.
+Already have an older version? Just install the new APK over it — it updates
+in place and keeps your favourites.
 
 ## Features
-- **2,935 English words** across 12 categories (Daily Life, Food, Travel, Education, Business, Advanced and more)
-- Every word includes:
-  - **Bangla meaning** (বাংলা অর্থ)
-  - **Pronunciation** — IPA, Bangla pronunciation guide, and tap-to-listen audio
-  - **Example sentence** in English with Bangla translation
-  - Synonyms and word level (Beginner / Intermediate / Advanced)
-- **Search in English or Bangla** — type "happy" or "সুখ" and find the word
-- **Online dictionary lookup** for any word beyond the built-in library
-- **Flashcards** to memorise words, and a **10-question quiz** to test yourself
-- **Word of the Day** and a **Favourites** list that stays saved on your device
-- Seasonal effects (winter snow, summer embers), dark app design, fully offline after first load
+- Bangla meaning + Bangla pronunciation + IPA for every word, English
+  definition, example sentence with Bangla translation, synonyms
+- Smart search (exact word first) with search history, category & level
+  filters (levels shown with CEFR bands A1–A2 / B1–B2 / C1)
+- Home dashboard: words learned, review due, learning streak, daily goal,
+  quiz accuracy, weekly activity
+- Spaced-repetition flashcards (Again / Hard / Good / Easy) — words come
+  back right before you forget them
+- 7 quiz modes: English→Bangla, Bangla→English, synonyms, fill in the
+  blank, spelling, listening, mixed — with explanations and quiz history
+- Word of the Day, daily challenge, favourites, recently viewed, related words
+- Personal notebook: add your own words and folders
+- Pronunciation with US/UK accent and slow playback
+- Light / Dark / System themes, seasonal snow & ember effects
+- Backup & restore, batch vocabulary import (JSON/CSV) — no ads, no
+  account, no tracking
 
-## Install as an app from the browser
-1. Open the [live app](https://dipu69-star.github.io/english-vocabulary/) in Chrome.
-2. Tap **Install the App** (or the browser menu → *Add to Home screen*).
-3. The app appears on your home screen like any other app.
-
-## Add your own words
-The word library lives in [`assets/words.js`](assets/words.js). Open that file, tap the ✏️ Edit button, paste a new word line just before the final `];` using the template at the top of the file, and commit — the live app updates within a minute.
-
-## About
-Built with HTML, CSS and JavaScript as an installable web app (PWA) with an Android package. Free for everyone to learn from.
-
-**Keywords:** English vocabulary, Bangla meaning, বাংলা অর্থ, English to Bangla dictionary, learn English words, vocabulary app, English pronunciation, ইংরেজি শব্দ
+## Source
+The native app source is in [`android/`](android/). The word list is in
+[`assets/words.js`](assets/words.js) — one line per word, easy to edit.
