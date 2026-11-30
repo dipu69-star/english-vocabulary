@@ -186,6 +186,13 @@ select{border:1.5px solid var(--line);background:var(--card);color:var(--text);b
 .moreBtn{width:100%;margin-top:14px;background:var(--card);color:var(--teal2);border:1.5px solid var(--teal);border-radius:999px;padding:14px;font-weight:800;font-size:15.5px;cursor:pointer;min-height:52px}
 .moreBtn:active{transform:scale(.98)}
 .hidden{display:none !important}
+/* Speaking feedback: the tapped listen button pulses while audio plays */
+button.speaking{animation:speakPulse .55s ease-in-out infinite alternate;border-color:var(--teal) !important;box-shadow:0 0 0 3px color-mix(in srgb, var(--teal) 35%, transparent)}
+@keyframes speakPulse{from{transform:scale(1)}to{transform:scale(1.14)}}
+.bigSpeak.speaking{animation:none;opacity:.82}
+@media (prefers-reduced-motion: reduce){button.speaking{animation:none}}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);background:var(--text);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;font-size:14.5px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 /* ===== Native app shell ===== */
 .browserBars{max-width:1080px;margin:0 auto;padding:0 14px}
 .browserBars .installBar{margin-top:10px;padding:9px 12px;border-radius:12px}
@@ -212,6 +219,11 @@ select{border:1.5px solid var(--line);background:var(--card);color:var(--text);b
 .bnavIcon{font-size:21px;line-height:1.1}
 .bnavBtn.active{color:var(--teal2);background:var(--chip)}
 .main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+/* When a card is scrolled into view, keep it (and its corner buttons) clear
+   of the fixed bottom navigation bar instead of sliding underneath it. */
+html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.card{scroll-margin-bottom:calc(84px + env(safe-area-inset-bottom))}
+.card .fav,.card .speak{scroll-margin-bottom:calc(84px + env(safe-area-inset-bottom))}
 .footerNote{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 </style>
 </head>
@@ -299,6 +311,7 @@ select{border:1.5px solid var(--line);background:var(--card);color:var(--text);b
 <button class="bnavBtn" data-view="quiz" type="button"><span class="bnavIcon">❓</span><span>Quiz</span></button>
 </nav>
 <canvas id="seasonFx" aria-hidden="true"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
 <div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
 
 <script src="assets/words.js"></script>
@@ -334,15 +347,74 @@ const $=s=>document.querySelector(s);
 (function(){
   const day=Math.floor(Date.now()/86400000);
   const w=WORDS[day % WORDS.length];
-  $("#wodBox").innerHTML=`<div><small>✦ Word of the Day</small><h3>${w.w} <span style="font-size:15px;font-weight:400;opacity:.85">${w.ipa} • ${w.bp}</span></h3><p><b>${w.bn}</b> — ${w.def}<br><i>“${w.ex}”</i> • ${w.exBn}</p></div><button onclick="speak('${w.w.replace(/'/g,"")}')" style="background:#fff;color:#0A4F45;border:none;border-radius:999px;padding:10px 14px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap">🔊 Listen</button>`;
+  $("#wodBox").innerHTML=`<div><small>✦ Word of the Day</small><h3>${w.w} <span style="font-size:15px;font-weight:400;opacity:.85">${w.ipa} • ${w.bp}</span></h3><p><b>${w.bn}</b> — ${w.def}<br><i>“${w.ex}”</i> • ${w.exBn}</p></div><button onclick="speak('${w.w.replace(/'/g,"")}',this)" style="background:#fff;color:#0A4F45;border:none;border-radius:999px;padding:10px 14px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap">🔊 Listen</button>`;
 })();
 
-function speak(text){
+// ---- Pronunciation: robust speak() with visible feedback ----
+// While a word is being spoken, the tapped button pulses and (when it has a
+// text label) switches to "🔊 Playing…"; it is restored when speech ends,
+// errors, or a safety timeout fires. If the device cannot speak at all, a
+// short toast says so instead of failing silently.
+let speakBtn=null, speakBtnHTML="", speakTimer=null, toastTimer=null, speakGen=0;
+function endSpeakFeedback(){
+  if(speakTimer){ clearTimeout(speakTimer); speakTimer=null; }
+  if(speakBtn){
+    speakBtn.classList.remove("speaking");
+    if(speakBtnHTML) speakBtn.innerHTML=speakBtnHTML;
+    speakBtn=null; speakBtnHTML="";
+  }
+}
+function showToast(msg){
+  const t=$("#toast"); if(!t) return;
+  t.textContent=msg; t.classList.add("show");
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{ t.classList.remove("show"); },2600);
+}
+function pickEnglishVoice(){
   try{
-    speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(text); u.lang="en-US"; u.rate=0.88;
-    speechSynthesis.speak(u);
-  }catch(e){}
+    const vs=window.speechSynthesis.getVoices()||[];
+    return vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;
+  }catch(e){ return null; }
+}
+function speak(text, btn){
+  // Each call supersedes the last: events from a cancelled utterance carry
+  // an older generation and must neither toast nor clear the new feedback.
+  const gen=++speakGen;
+  endSpeakFeedback();
+  if(!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance==="undefined"){
+    showToast("Audio not available on this device");
+    return;
+  }
+  try{
+    const synth=window.speechSynthesis;
+    synth.cancel();
+    try{ synth.resume(); }catch(e){}
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="en-US"; u.rate=0.88;
+    const voice=pickEnglishVoice(); if(voice) u.voice=voice;
+    if(btn){
+      speakBtn=btn; speakBtnHTML=btn.innerHTML;
+      btn.classList.add("speaking");
+      if(btn.textContent.trim().length>2) btn.textContent="🔊 Playing…";
+    }
+    u.onend=function(){ if(gen===speakGen) endSpeakFeedback(); };
+    u.onerror=function(ev){
+      if(gen!==speakGen) return;
+      endSpeakFeedback();
+      // "interrupted"/"canceled" just means a newer tap replaced this
+      // utterance — that is normal use, not an audio failure.
+      const err=ev && ev.error;
+      if(err!=="interrupted" && err!=="canceled") showToast("Audio not available on this device");
+    };
+    synth.speak(u);
+    // Chrome sometimes leaves synthesis paused right after cancel().
+    setTimeout(()=>{ try{ synth.resume(); }catch(e){} },60);
+    // Safety net: if onend never fires, restore the button anyway.
+    speakTimer=setTimeout(function(){ if(gen===speakGen) endSpeakFeedback(); }, Math.min(12000, 1200 + String(text).length*110));
+  }catch(e){
+    endSpeakFeedback();
+    showToast("Audio not available on this device");
+  }
 }
 window.speak=speak;
 
@@ -373,6 +445,16 @@ function filtered(){
 const PAGE_SIZE=60;
 let shownCount=PAGE_SIZE;
 const DEFAULT_EMPTY_HTML=$("#empty").innerHTML;
+// A category whose name is itself a level name (Beginner / Intermediate /
+// Advanced) is NOT printed as a tag on cards — next to the real level tag it
+// reads as a second, conflicting level. Category chips and filtering are
+// unaffected; this only changes the tags printed on word cards.
+const LEVEL_NAME_TAGS=new Set(["beginner","intermediate","advanced"]);
+function catBadge(w){
+  const name=(CATS.find(c=>c.id===w.cat)||{}).en||w.cat;
+  if(LEVEL_NAME_TAGS.has(String(name).trim().toLowerCase())) return "";
+  return `<span class="badge">${name}</span>`;
+}
 function cardHTML(w){
   return `
   <article class="card" data-id="${w.id}">
@@ -382,7 +464,7 @@ function cardHTML(w){
     <div class="bp">Pronounced: ${w.bp}</div>
     <div class="bnMean">${w.bn}</div>
     <div class="enDef">${w.def}</div>
-    <div class="badges"><span class="badge">${w.pos}</span><span class="badge level">${w.lvl}</span><span class="badge">${(CATS.find(c=>c.id===w.cat)||{}).en||w.cat}</span></div>
+    <div class="badges"><span class="badge">${w.pos}</span><span class="badge level">${w.lvl}</span>${catBadge(w)}</div>
     <button class="fav" data-fav="${w.w}" aria-label="Save ${w.w} as a favourite">${favs.has(w.w)?"★":"☆"}</button>
   </article>`;
 }
@@ -416,7 +498,7 @@ if("IntersectionObserver" in window){
 // One delegated handler for every card control: listen, favourite, open details.
 $("#grid").addEventListener("click",e=>{
   const sp=e.target.closest("[data-speak]");
-  if(sp){ e.stopPropagation(); speak(sp.dataset.speak); return; }
+  if(sp){ e.stopPropagation(); speak(sp.dataset.speak, sp); return; }
   const fv=e.target.closest("[data-fav]");
   if(fv){ e.stopPropagation(); toggleFav(fv.dataset.fav); return; }
   const card=e.target.closest(".card");
@@ -437,11 +519,11 @@ function openDetail(id){
   <div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--amber)">${(CATS.find(c=>c.id===w.cat)||{}).en} • ${w.pos} • ${w.lvl}</div>
   <h2>${w.w}</h2>
   <div style="margin-top:6px;color:var(--muted);font-family:Manrope,sans-serif">${w.ipa} &nbsp;•&nbsp; <span style="color:var(--amber);font-weight:700">Pronounced in Bangla: ${w.bp}</span></div>
-  <button class="bigSpeak" onclick="speak('${w.w.replace(/'/g,"")}')">🔊 Listen — ${w.w}</button>
+  <button class="bigSpeak" onclick="speak('${w.w.replace(/'/g,"")}',this)">🔊 Listen — ${w.w}</button>
   <div class="label">Bangla Meaning</div><div style="font-size:22px;font-weight:800;line-height:1.4">${w.bn}</div>
   <div class="label">English Meaning</div><div class="defBox">${w.def}</div>
   <div class="label">Example Sentence</div>
-  <div class="defBox"><b>EN:</b> ${w.ex}<br><span style="color:var(--muted)"><b>Bangla:</b> ${w.exBn}</span><br><button onclick="speak('${w.ex.replace(/'/g,"\\'")}')" style="margin-top:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer">🔊 Hear the sentence</button></div>
+  <div class="defBox"><b>EN:</b> ${w.ex}<br><span style="color:var(--muted)"><b>Bangla:</b> ${w.exBn}</span><br><button onclick="speak('${w.ex.replace(/'/g,"\\'")}',this)" style="margin-top:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer">🔊 Hear the sentence</button></div>
   <div class="label">Synonyms</div><div style="font-weight:600">${w.syn}</div>
   <div class="controls"><button onclick="toggleFavDetail(${w.id})">${favs.has(w.w)?"★ Saved to favourites":"☆ Add to favourites"}</button><button class="primary" onclick="document.getElementById('overlay').classList.remove('open')">Close</button></div>`;
   $("#overlay").classList.add("open");
@@ -488,7 +570,7 @@ $("#flashCard").onclick=()=>{flashFlipped=!flashFlipped; renderFlash();};
 $("#flashNext").onclick=()=>{flashIdx++; flashFlipped=false; renderFlash();};
 $("#flashPrev").onclick=()=>{flashIdx--; if(flashIdx<0) flashIdx=flashList.length-1; flashFlipped=false; renderFlash();};
 $("#flashShuffle").onclick=()=>{flashList=[...WORDS].sort(()=>Math.random()-.5); flashIdx=0; flashFlipped=false; renderFlash();};
-$("#flashSpeak").onclick=()=>{const w=flashList[flashIdx%flashList.length]; speak(w.w);};
+$("#flashSpeak").onclick=e=>{const w=flashList[flashIdx%flashList.length]; speak(w.w, e.currentTarget);};
 $("#flashKnow").onclick=()=>{known++; flashIdx++; flashFlipped=false; renderFlash();};
 $("#flashHard").onclick=()=>{flashFlipped=true; renderFlash();};
 
@@ -515,7 +597,7 @@ function renderQuiz(){
   }
   const q=quiz[quizIdx]; quizAnswered=false;
   $("#quizBox").innerHTML=`<p style="color:var(--muted);margin:0">Question ${quizIdx+1} / ${quiz.length} • What is the Bangla meaning of this word?</p>
-  <div style="display:flex;align-items:center;gap:10px;margin:10px 0 4px"><h3 style="font-size:30px;margin:0;font-family:Manrope,sans-serif">${q.w.w}</h3><button onclick="speak('${q.w.w}')" style="width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer">🔊</button><span style="color:var(--muted)">${q.w.ipa} • ${q.w.bp}</span></div>
+  <div style="display:flex;align-items:center;gap:10px;margin:10px 0 4px"><h3 style="font-size:30px;margin:0;font-family:Manrope,sans-serif">${q.w.w}</h3><button onclick="speak('${q.w.w}',this)" style="width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer">🔊</button><span style="color:var(--muted)">${q.w.ipa} • ${q.w.bp}</span></div>
   <div>${q.opts.map(o=>`<button class="quizOpt" data-opt="${o.replace(/"/g,'&quot;')}">${o}</button>`).join("")}</div>
   <div id="quizFeedback" style="margin-top:12px;line-height:1.6"></div>`;
   document.querySelectorAll(".quizOpt").forEach(b=>b.onclick=()=>{
@@ -553,7 +635,7 @@ async function onlineLookup(){
     }).join("");
     const wordSafe=String(e.word||"").replace(/['"\\<>]/g,"");
     box.innerHTML=`<div style="border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg2)">
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="font-size:26px;font-weight:800;font-family:Manrope,sans-serif">${escHtml(e.word)}</span><span style="color:var(--muted)">${escHtml(phon)}</span><button onclick="speak('${wordSafe}')" style="border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer">🔊 Listen</button></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="font-size:26px;font-weight:800;font-family:Manrope,sans-serif">${escHtml(e.word)}</span><span style="color:var(--muted)">${escHtml(phon)}</span><button onclick="speak('${wordSafe}',this)" style="border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer">🔊 Listen</button></div>
     ${bnTxt?`<div style="margin-top:6px;font-size:18px"><b>Bangla meaning:</b> ${escHtml(bnTxt)}</div>`:""}
     ${meanings}
     <div style="margin-top:8px;font-size:12px;color:var(--muted)">Source: Free Dictionary API + MyMemory Bangla translation • Online result, not part of the built-in library</div></div>`;
