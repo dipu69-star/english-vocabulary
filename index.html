@@ -155,6 +155,10 @@ select{border:1.5px solid var(--line);background:var(--card);color:var(--text);b
 .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .badge{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:999px;background:var(--chip)}
 .badge.level{background:var(--amberBg);color:var(--amber)}
+.badge.topBadge{background:var(--teal);color:#fff}
+.card.topMatch{border:1.5px solid var(--teal)}
+.qClear{border:0;background:transparent;color:var(--muted);font-size:15px;line-height:1;cursor:pointer;padding:10px 6px;margin-right:-8px;flex:none}
+.qClear:active{transform:scale(.92)}
 .speak{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:16px;display:grid;place-items:center}
 .fav{position:absolute;right:6px;bottom:6px;background:none;border:none;font-size:19px;cursor:pointer;min-height:44px;min-width:44px}
 .empty{text-align:center;padding:40px 20px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:16px}
@@ -246,7 +250,7 @@ html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 </header>
 <div class="toolbar">
 <div class="searchRow">
-<label class="search">🔍 <input id="q" type="search" placeholder="Search a word — English or Bangla… e.g. Happy"></label>
+<label class="search">🔍 <input id="q" type="search" placeholder="Search a word — English or Bangla… e.g. Happy"><button id="qClear" class="qClear hidden" type="button" aria-label="Clear search">✕</button></label>
 <select id="levelSel" aria-label="Level"><option value="all">All levels</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select>
 </div>
 </div>
@@ -428,17 +432,42 @@ function renderCats(){
   }).join("");
   document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{state.cat=b.dataset.cat; renderCats(); renderGrid();});
 }
+// Search results are ranked by relevance, so the word you type always
+// comes first: 1) the exact word itself (any letter case), 2) words that
+// start with the query, shortest first, 3) words that contain the query,
+// 4) Bangla meaning / pronunciation matches — an exact meaning before a
+// partial one, 5) words whose English definition mentions the query.
+// Returns null when the word does not match the query at all.
+function searchRank(w,q,raw){
+  const word=w.w.toLowerCase();
+  if(word===q) return [0,0,0];
+  if(word.startsWith(q)) return [1,word.length,0];
+  const at=word.indexOf(q);
+  if(at!==-1) return [2,at,word.length];
+  const bnTerms=w.bn.split(/[;,]/).map(s=>s.trim());
+  if(bnTerms.includes(raw)) return [3,0,0];
+  if(w.bp===raw) return [3,1,0];
+  if(w.bn.includes(raw)) return [3,2,0];
+  if(w.bp.includes(raw)) return [3,3,0];
+  if(w.def.toLowerCase().includes(q)) return [4,0,0];
+  return null;
+}
 function filtered(){
-  return WORDS.filter(w=>{
+  const base=WORDS.filter(w=>{
     if(state.view==="favs"){ if(!favs.has(w.w)) return false; }
     else if(state.cat!=="all" && w.cat!==state.cat) return false;
     if(state.level!=="all" && w.lvl!==state.level) return false;
-    if(state.q){
-      const q=state.q.toLowerCase();
-      return w.w.toLowerCase().includes(q)||w.bn.includes(state.q)||w.bp.includes(state.q)||w.def.toLowerCase().includes(q);
-    }
     return true;
   });
+  if(!state.q) return base;
+  const q=state.q.toLowerCase(), raw=state.q;
+  const scored=[];
+  for(const w of base){
+    const r=searchRank(w,q,raw);
+    if(r) scored.push({w,r});
+  }
+  scored.sort((a,b)=> a.r[0]-b.r[0] || a.r[1]-b.r[1] || a.r[2]-b.r[2] || a.w.w.localeCompare(b.w.w));
+  return scored.map(s=>s.w);
 }
 // The grid renders in pages of 60 cards so first paint stays fast even with
 // ~2,900 words; more cards load as you scroll (or tap "Show more").
@@ -456,15 +485,16 @@ function catBadge(w){
   return `<span class="badge">${name}</span>`;
 }
 function cardHTML(w){
+  const isTop = !!state.q && w.w.toLowerCase()===state.q.toLowerCase();
   return `
-  <article class="card" data-id="${w.id}">
+  <article class="card${isTop?" topMatch":""}" data-id="${w.id}">
     <button class="speak" data-speak="${w.w}" aria-label="Listen to ${w.w}">🔊</button>
     <div class="word">${w.w}</div>
     <div class="ipa">${w.ipa}</div>
     <div class="bp">Pronounced: ${w.bp}</div>
     <div class="bnMean">${w.bn}</div>
     <div class="enDef">${w.def}</div>
-    <div class="badges"><span class="badge">${w.pos}</span><span class="badge level">${w.lvl}</span>${catBadge(w)}</div>
+    <div class="badges">${isTop?'<span class="badge topBadge">★ Top result</span>':""}<span class="badge">${w.pos}</span><span class="badge level">${w.lvl}</span>${catBadge(w)}</div>
     <button class="fav" data-fav="${w.w}" aria-label="Save ${w.w} as a favourite">${favs.has(w.w)?"★":"☆"}</button>
   </article>`;
 }
@@ -531,7 +561,8 @@ function openDetail(id){
 window.openDetail=openDetail;
 window.toggleFavDetail=function(id){ const w=WORDS.find(x=>x.id===id); if(!w) return; toggleFav(w.w); openDetail(id); };
 $("#overlay").addEventListener("click",e=>{ if(e.target.id==="overlay") e.target.classList.remove("open"); });
-$("#q").addEventListener("input",e=>{state.q=e.target.value.trim(); if(state.view!=="library") switchView("library"); renderGrid();});
+$("#q").addEventListener("input",e=>{state.q=e.target.value.trim(); $("#qClear").classList.toggle("hidden",!e.target.value); if(state.view!=="library") switchView("library"); renderGrid();});
+$("#qClear").addEventListener("click",()=>{ const inp=$("#q"); inp.value=""; state.q=""; $("#qClear").classList.add("hidden"); renderGrid(); inp.focus(); });
 $("#levelSel").addEventListener("change",e=>{state.level=e.target.value; renderGrid();});
 
 // Tabs / Views
@@ -680,7 +711,7 @@ function showInstallHelp(){
 if("serviceWorker" in navigator){
   window.addEventListener("load",()=>{
     // Prefer controlling the app page itself; fall back to the worker's own scope where the host restricts it.
-    navigator.serviceWorker.register("sw.js",{scope:"./"})
+    navigator.serviceWorker.register("sw.js")
       .catch(()=>navigator.serviceWorker.register("sw.js"))
       .catch(()=>{});
   });
