@@ -2,7 +2,7 @@
 // Precaches the app shell and word library so the installed app
 // loads fast and works offline. Paths are relative to this file
 // (assets/), so "../" is the app root where index.html lives.
-const CACHE = "vocab-cache-v4";
+const CACHE = "vocab-cache-v5";
 const CORE = [
   "./",
   "index.html",
